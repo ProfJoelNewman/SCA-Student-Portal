@@ -1,0 +1,3145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIELD Christian Academy — High School Student Portal (2026–2027)</title>
+  <meta name="description" content="Official SHIELD Christian Academy High School Student Portal for 2026–2027. Access daily classroom tools, all 7 high school course syllabi and 8-unit pace charts, interactive 3D Civics adventure exams, and Marine Biology virtual expeditions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       SHIELD CHRISTIAN ACADEMY — COLLEGIATE DESIGN SYSTEM (VANILLA CSS)
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-canvas: hsl(220, 38%, 7%);
+      --bg-canvas-elevated: hsl(220, 34%, 10%);
+      --bg-card: hsl(219, 30%, 12%);
+      --bg-card-hover: hsl(219, 28%, 14.5%);
+      --bg-well: hsl(221, 36%, 8.5%);
+      --bg-header: hsla(220, 38%, 7.5%, 0.86);
+
+      --ink-primary: hsl(40, 28%, 95%);
+      --ink-secondary: hsl(216, 18%, 74%);
+      --ink-muted: hsl(216, 14%, 56%);
+
+      --gold: hsl(41, 78%, 58%);
+      --gold-bright: hsl(43, 88%, 70%);
+      --gold-deep: hsl(38, 72%, 44%);
+      --gold-soft: hsla(41, 78%, 58%, 0.13);
+      --gold-border: hsla(41, 78%, 58%, 0.34);
+      --gold-ink: hsl(220, 42%, 8%);
+
+      --teal: hsl(188, 72%, 52%);
+      --teal-soft: hsla(188, 72%, 52%, 0.12);
+      --sky: hsl(212, 84%, 64%);
+      --sky-soft: hsla(212, 84%, 64%, 0.12);
+      --emerald: hsl(152, 62%, 50%);
+      --emerald-soft: hsla(152, 62%, 50%, 0.12);
+      --terracotta: hsl(24, 82%, 62%);
+      --terracotta-soft: hsla(24, 82%, 62%, 0.12);
+      --danger: hsl(354, 78%, 60%);
+
+      --border-subtle: hsla(215, 25%, 85%, 0.09);
+      --border-strong: hsla(215, 25%, 85%, 0.17);
+      --surface-shine: hsla(0, 0%, 100%, 0.055);
+      --shadow-card: 0 14px 32px -12px rgba(2, 6, 16, 0.62), inset 0 1px 0 var(--surface-shine);
+      --shadow-card-hover: 0 22px 42px -14px rgba(2, 6, 16, 0.78), inset 0 1px 0 hsla(41, 78%, 70%, 0.16);
+      --ambient-a: hsla(216, 68%, 26%, 0.28);
+      --ambient-b: hsla(41, 78%, 50%, 0.10);
+
+      --arcade-sky: #070d18;
+      --arcade-ground: #111b2c;
+      --arcade-star: rgba(248, 250, 252, 0.65);
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: hsl(40, 33%, 96%);
+      --bg-canvas-elevated: hsl(38, 28%, 92.5%);
+      --bg-card: hsl(0, 0%, 100%);
+      --bg-card-hover: hsl(40, 35%, 98.5%);
+      --bg-well: hsl(39, 26%, 93.5%);
+      --bg-header: hsla(40, 33%, 96.5%, 0.88);
+
+      --ink-primary: hsl(220, 42%, 13%);
+      --ink-secondary: hsl(218, 22%, 33%);
+      --ink-muted: hsl(218, 15%, 47%);
+
+      --gold: hsl(38, 78%, 39%);
+      --gold-bright: hsl(38, 82%, 33%);
+      --gold-deep: hsl(37, 78%, 31%);
+      --gold-soft: hsla(40, 82%, 46%, 0.12);
+      --gold-border: hsla(38, 76%, 40%, 0.32);
+      --gold-ink: hsl(0, 0%, 100%);
+
+      --teal: hsl(190, 80%, 31%);
+      --teal-soft: hsla(190, 80%, 36%, 0.10);
+      --sky: hsl(215, 78%, 42%);
+      --sky-soft: hsla(215, 78%, 42%, 0.10);
+      --emerald: hsl(154, 68%, 30%);
+      --emerald-soft: hsla(154, 68%, 34%, 0.10);
+      --terracotta: hsl(20, 76%, 42%);
+      --terracotta-soft: hsla(20, 76%, 45%, 0.10);
+      --danger: hsl(354, 72%, 48%);
+
+      --border-subtle: hsla(220, 30%, 18%, 0.10);
+      --border-strong: hsla(220, 30%, 18%, 0.18);
+      --surface-shine: hsla(0, 0%, 100%, 0.85);
+      --shadow-card: 0 10px 26px -10px rgba(15, 26, 44, 0.08), 0 2px 6px rgba(15, 26, 44, 0.03);
+      --shadow-card-hover: 0 18px 34px -12px rgba(15, 26, 44, 0.14), 0 4px 10px rgba(15, 26, 44, 0.05);
+      --ambient-a: hsla(214, 65%, 72%, 0.22);
+      --ambient-b: hsla(41, 84%, 64%, 0.18);
+
+      --arcade-sky: #0e1829;
+      --arcade-ground: #18263d;
+      --arcade-star: rgba(248, 250, 252, 0.65);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 75% 48% at 14% -4%, var(--ambient-a), transparent 68%),
+        radial-gradient(ellipse 65% 45% at 88% 8%, var(--ambient-b), transparent 65%);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Subtle tactile paper/stone grain overlay for surface richness */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.026;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       STICKY TOP BAR
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .crest-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, hsl(42, 84%, 62%), hsl(37, 74%, 43%));
+      color: hsl(220, 45%, 10%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-name {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-link {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: color 0.16s ease, background-color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+      background: var(--gold-soft);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .clock-text {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-well);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    @media (max-width: 1080px) {
+      .top-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        padding: 0 16px;
+      }
+      .header-inner {
+        gap: 10px;
+      }
+      .brand {
+        gap: 10px;
+      }
+      .schedule-day-label,
+      .schedule-day-sep {
+        display: none;
+      }
+      .status-chip {
+        padding: 5px 9px;
+        gap: 6px;
+      }
+      .clock-text {
+        font-size: 11px;
+      }
+      .theme-btn {
+        width: 34px;
+        height: 34px;
+      }
+      .brand-name {
+        font-size: 13.5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .brand-sub {
+        font-size: 9.5px;
+        letter-spacing: 0.05em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .crest-box {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    /* ==========================================================================
+       HERO & ACADEMIC OVERVIEW
+       ========================================================================== */
+    .hero-section {
+      padding: 40px 0 28px;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: end;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 900px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 20px;
+      }
+    }
+
+    .hero-kicker {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-title {
+      margin: 0 0 14px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(29px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--ink-primary);
+    }
+
+    .hero-lead {
+      margin: 0;
+      max-width: 650px;
+      font-size: 16px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .hero-summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+    }
+
+    .summary-row:first-child {
+      padding-top: 0;
+    }
+
+    .summary-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .summary-label {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .summary-val {
+      color: var(--ink-primary);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .summary-val.gold {
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       SECTION HEADERS
+       ========================================================================== */
+    .portal-section {
+      padding: 30px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-eyebrow {
+      margin: 0 0 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+
+    .section-desc {
+      margin: 5px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      max-width: 680px;
+    }
+
+    /* ==========================================================================
+       SECTION 1: DAILY STUDENT COMMAND TOOLS (5-CARD UTILITY BAR)
+       ========================================================================== */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 1100px) {
+      .tools-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tool-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .tool-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tool-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .icon-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .icon-teal    { background: var(--teal-soft);    color: var(--teal); }
+    .icon-sky     { background: var(--sky-soft);     color: var(--sky); }
+    .icon-gold    { background: var(--gold-soft);    color: var(--gold); }
+    .icon-terra   { background: var(--terracotta-soft); color: var(--terracotta); }
+
+    .tool-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .tool-name {
+      margin: 0 0 5px;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .tool-copy {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+
+    .tool-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .tool-card:hover .tool-cta-arrow {
+      transform: translateX(3px);
+      color: var(--gold);
+    }
+
+    .tool-cta-arrow {
+      transition: transform 0.18s ease, color 0.18s ease;
+      color: var(--ink-muted);
+    }
+
+    .meet-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .copy-mini-btn {
+      border: none;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .copy-mini-btn:hover {
+      background: var(--gold);
+      color: var(--gold-ink);
+    }
+
+    /* ==========================================================================
+       SECTION 2: 2026–2027 HIGH SCHOOL COURSES & SYLLABUS / PACING EXPLORER
+       ========================================================================== */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tab-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      max-width: 100%;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-pill[aria-pressed="true"],
+    .filter-pill[aria-selected="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--gold-ink);
+      font-weight: 700;
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 250px;
+      flex: 0 1 310px;
+    }
+
+    @media (max-width: 640px) {
+      .search-wrap {
+        flex: 1 1 100%;
+      }
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      transition: border-color 0.16s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .courses-grid .course-card {
+      grid-column: span 2;
+    }
+
+    .courses-grid[data-full="true"] .course-card:nth-child(1),
+    .courses-grid[data-full="true"] .course-card:nth-child(2),
+    .courses-grid[data-full="true"] .course-card:nth-child(6),
+    .courses-grid[data-full="true"] .course-card:nth-child(7),
+    .courses-grid[data-count="2"] .course-card,
+    .courses-grid[data-count="4"] .course-card {
+      grid-column: span 3;
+    }
+
+    .courses-grid[data-count="1"] .course-card {
+      grid-column: span 6;
+    }
+
+    @media (max-width: 1024px) {
+      .courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .courses-grid .course-card,
+      .courses-grid[data-full="true"] .course-card:nth-child(n),
+      .courses-grid[data-count="2"] .course-card,
+      .courses-grid[data-count="4"] .course-card {
+        grid-column: span 1;
+      }
+      .courses-grid[data-count="1"] .course-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 660px) {
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .course-card.is-selected {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .course-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dept-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .dept-social  { background: var(--gold-soft);       color: var(--gold); }
+    .dept-science { background: var(--teal-soft);       color: var(--teal); }
+    .dept-math    { background: var(--sky-soft);        color: var(--sky); }
+    .dept-ela     { background: var(--terracotta-soft); color: var(--terracotta); }
+
+    .grade-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .course-title {
+      margin: 0 0 6px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.24;
+      color: var(--ink-primary);
+    }
+
+    .course-schedule-line {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .course-summary {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      flex-grow: 1;
+    }
+
+    .active-unit-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .active-unit-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .active-unit-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.38;
+    }
+
+    .course-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-primary-course {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9.5px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary-course:hover,
+    .course-card.is-selected .btn-primary-course {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--gold-ink);
+    }
+
+    .btn-secondary-course {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9.5px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-well);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .btn-secondary-course:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       IN-PLACE COURSE INSPECTOR (SYLLABUS + 8-UNIT PACE CHART)
+       ========================================================================== */
+    .inspector-panel {
+      margin-top: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow-card-hover);
+      scroll-margin-top: 86px;
+    }
+
+    .inspector-panel[hidden] {
+      display: none;
+    }
+
+    .inspector-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
+    }
+
+    .inspector-title {
+      margin: 6px 0 6px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(22px, 2.8vw, 28px);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .inspector-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 780px;
+    }
+
+    .inspector-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-inspector-btn {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-well);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .close-inspector-btn:hover {
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .inspector-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .subtab-btn {
+      padding: 8px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-well);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subtab-btn[aria-selected="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--gold-ink);
+    }
+
+    .units-timeline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .units-timeline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .unit-item {
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .unit-item.is-current-unit {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .unit-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .unit-num {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .unit-dates {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .current-flag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .unit-item-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .unit-item-align {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .unit-item-project {
+      margin: 2px 0 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .unit-play-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .unit-play-link:hover {
+      filter: brightness(1.07);
+    }
+
+    /* Syllabus & Grading View */
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .syllabus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .syl-box {
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 18px 20px;
+    }
+
+    .syl-box h4 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .weight-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: var(--bg-canvas);
+      gap: 2px;
+    }
+
+    .weight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+    }
+
+    .weight-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .weight-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .weight-pct {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .routine-list,
+    .materials-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .routine-list li,
+    .materials-list li {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .routine-time {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      min-width: 84px;
+    }
+
+    /* ==========================================================================
+       SECTION 3: INTERACTIVE 3D ADVENTURE EXAMS & VIRTUAL SCIENCE LABS
+       ========================================================================== */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 1080px) {
+      .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-border);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .game-art {
+      position: relative;
+      height: 108px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #f8fafc;
+      overflow: hidden;
+    }
+
+    .art-civ1 { background: linear-gradient(135deg, #173b2d 0%, #265d43 60%, #8b6c2e 100%); }
+    .art-civ2 { background: linear-gradient(135deg, #3f2616 0%, #7d4920 60%, #b38437 100%); }
+    .art-civ3 { background: linear-gradient(135deg, #123646 0%, #1c6475 60%, #4b9485 100%); }
+    .art-civ4 { background: linear-gradient(135deg, #182336 0%, #2b4466 60%, #78633f 100%); }
+    .art-mb1  { background: linear-gradient(135deg, #0b263b 0%, #124e73 60%, #1f8a9c 100%); }
+    .art-mb2  { background: linear-gradient(135deg, #0f3538 0%, #176b63 60%, #379976 100%); }
+    .art-mb3  { background: linear-gradient(135deg, #11223d 0%, #1c3f6e 60%, #287594 100%); }
+    .art-mb4  { background: linear-gradient(135deg, #132d3e 0%, #1f566e 60%, #3d8ea0 100%); }
+
+    .game-art-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(8, 14, 24, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .game-art-code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .game-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      gap: 8px;
+    }
+
+    .game-title {
+      margin: 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .game-sub {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .game-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+
+    .game-launch-btn {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9.5px 14px;
+      border-radius: 9px;
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-size: 13px;
+      font-weight: 700;
+      transition: filter 0.16s ease, transform 0.14s ease;
+    }
+
+    .game-launch-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       SECTION 4: OFFICE HOURS & WEEKLY ACADEMIC RHYTHM
+       ========================================================================== */
+    .support-banner {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 860px) {
+      .support-banner {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+    }
+
+    .support-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-size: 14px;
+      font-weight: 800;
+      transition: filter 0.16s ease, transform 0.14s ease;
+    }
+
+    .support-cta-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .rhythm-box {
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .rhythm-box h3 {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .rhythm-steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rhythm-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ==========================================================================
+       SECTION 5: BRAIN-BREAK ARCADE ("OUTRUN FAILURE")
+       ========================================================================== */
+    .arcade-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .arcade-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .kbd-key {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-strong);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .score-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-tile {
+      min-width: 98px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .score-tile.best {
+      border-color: var(--gold-border);
+    }
+
+    .score-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .score-tile.best .score-label {
+      color: var(--gold);
+    }
+
+    .score-value {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 21px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .score-tile.best .score-value {
+      color: var(--gold);
+    }
+
+    .arena-wrap {
+      position: relative;
+      width: 100%;
+      height: 256px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--arcade-sky);
+      border: 1px solid var(--border-strong);
+    }
+
+    #runnerCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .arena-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 13, 24, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      color: #f8fafc;
+    }
+
+    .arena-overlay[hidden] {
+      display: none;
+    }
+
+    .arena-title {
+      margin: 0 0 6px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .arena-desc {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      max-width: 430px;
+    }
+
+    .arena-btn {
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: none;
+      background: hsl(41, 82%, 56%);
+      color: #0b1220;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .arena-btn:hover {
+      filter: brightness(1.08);
+      transform: scale(1.03);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      margin-top: 32px;
+      padding: 26px 0 36px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-well);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      color: var(--ink-secondary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-home-link">
+        <div class="crest-box" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 7v10"/>
+            <path d="M8.5 10.5h7"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-name">SHIELD Christian Academy</span>
+          <span class="brand-sub">High School Portal &bull; 2026&ndash;2027</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary sections">
+        <a href="#daily-tools" class="nav-link" id="nav-daily-tools">Daily Tools</a>
+        <a href="#courses" class="nav-link" id="nav-courses">Courses &amp; Syllabi</a>
+        <a href="#interactive-labs" class="nav-link" id="nav-labs">3D Exams &amp; Labs</a>
+        <a href="#office-hours" class="nav-link" id="nav-support">Office Hours</a>
+        <a href="#arcade" class="nav-link" id="nav-arcade">Brain Break</a>
+      </nav>
+
+      <div class="header-meta">
+        <div class="status-chip" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="schedule-day-label" id="dayScheduleStatus">Academic Session</span>
+          <span class="schedule-day-sep" aria-hidden="true">&bull;</span>
+          <span class="clock-text" id="liveClock">--:--</span>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle-btn" title="Switch light or dark appearance" aria-label="Switch light or dark appearance">
+          <svg id="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero & Academic Snapshot -->
+    <section class="hero-section" aria-labelledby="portal-main-heading">
+      <div class="hero-layout">
+        <div>
+          <p class="hero-kicker">Faith &bull; Knowledge &bull; Purpose &bull; Ephesians 6:11</p>
+          <h1 id="portal-main-heading" class="hero-title">SHIELD Christian Academy High School Portal</h1>
+          <p class="hero-lead">
+            Your central hub for the 2026&ndash;2027 academic year. Launch daily classroom platforms, check your 8-unit course pacing and syllabi across all seven high school subjects, and complete interactive 3D adventure exams and virtual science expeditions.
+          </p>
+        </div>
+
+        <aside class="hero-summary-card" aria-label="2026–2027 Academic Overview">
+          <div class="summary-row">
+            <span class="summary-label">Instructional Calendar</span>
+            <span class="summary-val">Aug 10, 2026 &ndash; May 12, 2027</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Class Meeting Rhythm</span>
+            <span class="summary-val">Mondays &amp; Wednesdays (60 Min)</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Active High School Courses</span>
+            <span class="summary-val">7 Florida B.E.S.T. / NGSS Courses</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Current Academic Window</span>
+            <span class="summary-val gold" id="currentAcademicTermLabel">Loading term&hellip;</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 1: Daily Quick-Launch Tools -->
+    <section id="daily-tools" class="portal-section" aria-labelledby="heading-daily-tools">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">Daily Command Strip</p>
+          <h2 id="heading-daily-tools" class="section-title">Essential Student Tools</h2>
+          <p class="section-desc">Open your enrolled Google Classroom courses, live video sessions, study channels, and weekly IXL skill plans.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Tool 1: Google Classroom -->
+        <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer" class="tool-card" id="tool-classroom">
+          <div class="tool-top">
+            <span class="tool-icon icon-emerald" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="12" cy="11" r="2.5"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/></svg>
+            </span>
+            <span class="tool-tag">All 7 Classes</span>
+          </div>
+          <h3 class="tool-name">Google Classroom</h3>
+          <p class="tool-copy">Open your course stream for daily Student Lesson Packets, slide decks, and assignment turn-in.</p>
+          <div class="tool-cta">
+            <span>Open Classroom</span>
+            <span class="tool-cta-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+
+        <!-- Tool 2: Google Meet -->
+        <div class="tool-card" id="tool-meet-card">
+          <div class="tool-top">
+            <span class="tool-icon icon-teal" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </span>
+            <span class="tool-tag">Live Sessions</span>
+          </div>
+          <h3 class="tool-name">Google Meet</h3>
+          <p class="tool-copy">Join Monday &amp; Wednesday live instruction, seminars, and check-ins on time.</p>
+          <div class="meet-code-row">
+            <span>gyb-mhct-pgh</span>
+            <button type="button" class="copy-mini-btn" id="copy-meet-code-btn" aria-label="Copy Google Meet code gyb-mhct-pgh">Copy</button>
+          </div>
+          <a href="https://meet.google.com/gyb-mhct-pgh" target="_blank" rel="noopener noreferrer" class="tool-cta" id="tool-meet-link">
+            <span>Join Live Meet</span>
+            <span class="tool-cta-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Tool 3: Google Chat -->
+        <a href="https://chat.google.com/app/home" target="_blank" rel="noopener noreferrer" class="tool-card" id="tool-chat">
+          <div class="tool-top">
+            <span class="tool-icon icon-sky" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <span class="tool-tag">Messaging</span>
+          </div>
+          <h3 class="tool-name">Google Chat</h3>
+          <p class="tool-copy">Message your teacher or collaborate with classmates on study questions and projects.</p>
+          <div class="tool-cta">
+            <span>Open Chats</span>
+            <span class="tool-cta-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+
+        <!-- Tool 4: IXL Learning -->
+        <a href="https://www.ixl.com/" target="_blank" rel="noopener noreferrer" class="tool-card" id="tool-ixl">
+          <div class="tool-top">
+            <span class="tool-icon icon-terra" aria-hidden="true">IXL</span>
+            <span class="tool-tag">80+ SmartScore</span>
+          </div>
+          <h3 class="tool-name">IXL Skill Mastery</h3>
+          <p class="tool-copy">Complete weekly aligned Florida B.E.S.T. and Civics EOC practice codes to build fluency.</p>
+          <div class="tool-cta">
+            <span>Launch IXL</span>
+            <span class="tool-cta-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+
+        <!-- Tool 5: 1-on-1 Office Hours -->
+        <a href="https://calendar.app.google/wpiBx8R67iJzBBjd8" target="_blank" rel="noopener noreferrer" class="tool-card" id="tool-calendar">
+          <div class="tool-top">
+            <span class="tool-icon icon-gold" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+            </span>
+            <span class="tool-tag">1-on-1 Help</span>
+          </div>
+          <h3 class="tool-name">Office Hours</h3>
+          <p class="tool-copy">Reserve a dedicated tutoring session or parent-teacher conference slot with instant confirmation.</p>
+          <div class="tool-cta">
+            <span>Book Time Slot</span>
+            <span class="tool-cta-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 2: 2026–2027 High School Courses & Interactive Syllabus / Pacing Explorer -->
+    <section id="courses" class="portal-section" aria-labelledby="heading-courses">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">2026&ndash;2027 Curriculum Directory</p>
+          <h2 id="heading-courses" class="section-title">High School Courses, Syllabi &amp; Pace Charts</h2>
+          <p class="section-desc">Select any course below to inspect its 8-unit pacing calendar, active unit, grading policy, required materials, and bell-to-bell session structure.</p>
+        </div>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="tab-strip" role="group" aria-label="Filter courses by department">
+          <button type="button" class="filter-pill" id="dept-filter-all" data-dept="all" aria-pressed="true">All Courses (7)</button>
+          <button type="button" class="filter-pill" id="dept-filter-social" data-dept="Social Studies" aria-pressed="false">Social Studies</button>
+          <button type="button" class="filter-pill" id="dept-filter-science" data-dept="Science" aria-pressed="false">Science</button>
+          <button type="button" class="filter-pill" id="dept-filter-math" data-dept="Mathematics" aria-pressed="false">Mathematics (3)</button>
+          <button type="button" class="filter-pill" id="dept-filter-ela" data-dept="English Language Arts" aria-pressed="false">English Language Arts (2)</button>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="search" id="course-search-input" class="search-input" placeholder="Search courses, units, or topics..." aria-label="Search courses, units, or topics" />
+        </div>
+      </div>
+
+      <div class="courses-grid" id="courses-grid"></div>
+
+      <!-- In-Place Course Inspector Panel (Syllabus + 8-Unit Pacing) -->
+      <div id="course-inspector" class="inspector-panel" hidden aria-live="polite">
+        <div class="inspector-header">
+          <div>
+            <span class="dept-badge dept-social" id="inspector-dept-badge">Department</span>
+            <h3 class="inspector-title" id="inspector-title">Course Title</h3>
+            <p class="inspector-subtitle" id="inspector-subtitle">Course overview</p>
+          </div>
+          <div class="inspector-controls">
+            <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer" class="btn-secondary-course" id="inspector-classroom-btn">
+              Open in Google Classroom &rarr;
+            </a>
+            <button type="button" class="close-inspector-btn" id="close-inspector-btn">Close &times;</button>
+          </div>
+        </div>
+
+        <div class="inspector-tabs" role="tablist" aria-label="Course details view">
+          <button type="button" role="tab" class="subtab-btn" id="tab-btn-pacing" aria-selected="true" aria-controls="panel-pacing">
+            8-Unit Pace Chart &amp; Projects
+          </button>
+          <button type="button" role="tab" class="subtab-btn" id="tab-btn-syllabus" aria-selected="false" aria-controls="panel-syllabus">
+            Syllabus, Grading &amp; 60-Min Routine
+          </button>
+        </div>
+
+        <div id="panel-pacing" role="tabpanel" aria-labelledby="tab-btn-pacing">
+          <div class="units-timeline" id="inspector-units-list"></div>
+        </div>
+
+        <div id="panel-syllabus" role="tabpanel" aria-labelledby="tab-btn-syllabus" hidden>
+          <div class="syllabus-grid" id="inspector-syllabus-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive 3D Adventure Exams & Virtual Science Labs -->
+    <section id="interactive-labs" class="portal-section" aria-labelledby="heading-labs">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">Interactive Assessments &amp; Simulations</p>
+          <h2 id="heading-labs" class="section-title">3D Adventure Exams &amp; Ocean Expeditions</h2>
+          <p class="section-desc">Chromebook-ready, auto-saving 100-point interactive unit exams and virtual labs with Claim-Evidence-Reasoning (CER) synthesis and verification codes.</p>
+        </div>
+
+        <div class="tab-strip" role="group" aria-label="Filter interactive simulations">
+          <button type="button" class="filter-pill" id="game-filter-all" data-game-cat="all" aria-pressed="true">All Simulations (8)</button>
+          <button type="button" class="filter-pill" id="game-filter-civics" data-game-cat="civics" aria-pressed="false">U.S. Civics 3D Exams (4)</button>
+          <button type="button" class="filter-pill" id="game-filter-marine" data-game-cat="marine" aria-pressed="false">Marine Bio Expeditions (4)</button>
+        </div>
+      </div>
+
+      <div class="games-grid" id="games-grid"></div>
+    </section>
+
+    <!-- Section 4: Office Hours & Weekly Academic Rhythm -->
+    <section id="office-hours" class="portal-section" aria-labelledby="heading-support">
+      <div class="support-banner">
+        <div>
+          <p class="section-eyebrow">Personalized Mentorship &bull; 1:10 Ratio</p>
+          <h2 id="heading-support" class="section-title">Office Hours &amp; 1-on-1 Academic Support</h2>
+          <p class="section-desc" style="margin-top:10px">
+            Need help mastering a mathematical proof, outlining an MLA 9th Edition research paper, reviewing lab analysis, or scheduling a parent-teacher conference? Reserve a dedicated virtual or in-person time slot directly on the calendar.
+          </p>
+          <a href="https://calendar.app.google/wpiBx8R67iJzBBjd8" target="_blank" rel="noopener noreferrer" class="support-cta-btn" id="book-office-hours-cta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Book Google Calendar Slot</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
+
+        <div class="rhythm-box">
+          <h3>Weekly Scholar Checklist (No Excuses)</h3>
+          <ol class="rhythm-steps">
+            <li>
+              <span class="step-num">1</span>
+              <span><strong>Before Mon &amp; Wed Class:</strong> Open Google Classroom and preview your Student Lesson Packet and slide deck.</span>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <span><strong>During 60-Min Sessions:</strong> Complete guided annotations, worked examples, and collaborative synthesis tables.</span>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <span><strong>Tue / Thu / Fri Practice:</strong> Reach an <strong>80+ SmartScore</strong> on assigned IXL skill codes and review video guides.</span>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <span><strong>End of Unit:</strong> Submit your Unit Project / CER Portfolio and verification receipt before the unit exam.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Brain-Break Arcade ("Outrun Failure") -->
+    <section id="arcade" class="portal-section" aria-labelledby="heading-arcade">
+      <div class="arcade-card">
+        <div class="arcade-top">
+          <div>
+            <p class="section-eyebrow">Study Break Mini-Game &bull; Double-Jump Enabled</p>
+            <h2 id="heading-arcade" class="section-title">Outrun Failure</h2>
+            <p class="section-desc">
+              Click or tap the arena (or press <span class="kbd-key">SPACE</span> / <span class="kbd-key">&uarr;</span> while playing) to jump and double-jump over <strong>0%</strong>, <strong>F</strong>, and <strong>LATE</strong> obstacles while collecting <strong>A+</strong> boosts.
+            </p>
+          </div>
+
+          <div class="score-group">
+            <div class="score-tile">
+              <span class="score-label">Score</span>
+              <span class="score-value" id="gameScore">0</span>
+            </div>
+            <div class="score-tile best">
+              <span class="score-label">Personal Best</span>
+              <span class="score-value" id="highScore">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arena-wrap" id="arcade-arena" tabindex="0" aria-label="Outrun Failure runner game arena">
+          <canvas id="runnerCanvas"></canvas>
+          <div id="gameOverlay" class="arena-overlay">
+            <h3 class="arena-title" id="overlayTitle">Ready to Run?</h3>
+            <p class="arena-desc" id="overlayDesc">Persistence beats excuses. Leap past late work and grab A+ stars to set a new personal record.</p>
+            <button type="button" class="arena-btn" id="arcade-start-btn">Start Running</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--ink-primary)">SHIELD Christian Academy</strong> &bull; Deltona Campus &bull; High School Academic Portal (2026&ndash;2027)
+      </div>
+      <div>
+        Designed for Excellence &bull; Success is a Choice &bull; &copy; <span id="footerYear"></span> SHIELD Christian Academy
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       COURSE & INTERACTIVE SIMULATION DATA (2026–2027)
+       ========================================================================== */
+    const COURSES = [
+      {
+        id: 'civics',
+        title: 'High School Civics (U.S. Government)',
+        dept: 'Social Studies',
+        deptClass: 'dept-social',
+        grades: 'Grades 9–12',
+        schedule: 'Mon & Wed • 60 Min • 68 Sessions',
+        alignment: 'TCI Government Alive! Power, Politics, and You • Florida Civics EOC & IXL Skill Plan',
+        summary: 'Examine how governments gain and exercise authority, the U.S. Constitution, Bill of Rights, federalism, elections, media literacy (SIFT), the three branches, landmark Supreme Court cases, and U.S. foreign policy.',
+        gameFilter: 'civics',
+        gameHubUrl: 'https://profjoelnewman.github.io/USCIVICS-Games/',
+        grading: [
+          { name: 'Civics Action Project & CER Portfolios', pct: 30, color: '#e5ad43' },
+          { name: 'Formative Checks & Primary Source / Case Analysis', pct: 25, color: '#38bdf8' },
+          { name: 'Unit Assessments, 3D Adventure Exams & EOC Review', pct: 20, color: '#34d399' },
+          { name: 'IXL Civics Skill Mastery (80+ SmartScore)', pct: 15, color: '#fb923c' },
+          { name: 'Classwork Packets, Notes & Civic Inquiry', pct: 10, color: '#94a3b8' }
+        ],
+        materials: [
+          'TCI Government Alive! Power, Politics, and You (textbook or digital access)',
+          'Student Lesson Packets (.docx) & Annotated Primary Source Readers in Google Classroom',
+          'IXL account for weekly aligned Civics EOC skill codes',
+          'Chromebook or laptop for 3D Adventure Exams (Units 1–4) and civic research'
+        ],
+        routine: [
+          ['00:00–00:08', 'Civic Bellringer & Constitutional Retrieval Warm-Up'],
+          ['00:08–00:25', 'Guided Primary-Source Annotation & TCI Concept Mini-Lesson'],
+          ['00:25–00:43', 'Case-Based Collaborative Inquiry, Matrix Lab, or Simulation'],
+          ['00:43–00:54', 'Evidence-Based Argument Writing & SIFT / IXL Skill Check'],
+          ['00:54–01:00', 'Exit Ticket & Florida Civics EOC Benchmark Reflection']
+        ],
+        units: [
+          { u: 1, start: '2026-08-10', end: '2026-09-13', dates: 'Aug 10 – Sep 9, 2026', sessions: '9 Sessions', title: 'Power, Authority, and Government', align: 'TCI Lessons 1–2 • Legitimacy, Social Contract, Political & Economic Systems', project: '3D Exam: Realm of Authority (Code CIV1)', gameUrl: 'https://profjoelnewman.github.io/USCIVICS-Games/Civics_Unit1_Power_Authority_Adventure.html' },
+          { u: 2, start: '2026-09-14', end: '2026-11-29', dates: 'Sep 14 – Nov 18, 2026', sessions: '19 Sessions', title: 'Foundations of American Government', align: 'TCI Lessons 3–6 • Declaration, Constitution, Bill of Rights, 14th Amendment & Federalism', project: '3D Exam: Sanctum of the Founders (Code CIV2)', gameUrl: 'https://profjoelnewman.github.io/USCIVICS-Games/Civics_Unit2_Foundations_Constitution_Adventure.html' },
+          { u: 3, start: '2026-11-30', end: '2027-01-31', dates: 'Nov 30, 2026 – Jan 27, 2027', sessions: '13 Sessions', title: 'Political Participation and Behavior', align: 'TCI Lessons 7–10 • Citizenship, Parties, Interest Groups, SIFT Media Literacy & Elections', project: '3D Exam: Crossroads of the Electorate (Code CIV3)', gameUrl: 'https://profjoelnewman.github.io/USCIVICS-Games/Civics_Unit3_Political_Participation_Adventure.html' },
+          { u: 4, start: '2027-02-01', end: '2027-02-21', dates: 'Feb 1 – Feb 17, 2027', sessions: '5 Sessions', title: 'The Legislative Branch', align: 'TCI Lessons 11–12 • Bicameral Congress, Article I Powers, How a Bill Becomes Law & FL Legislature', project: '3D Exam: Citadel of Article I (Code CIV4)', gameUrl: 'https://profjoelnewman.github.io/USCIVICS-Games/Civics_Unit4_Legislative_Branch_Adventure.html' },
+          { u: 5, start: '2027-02-22', end: '2027-03-21', dates: 'Feb 22 – Mar 10, 2027', sessions: '6 Sessions', title: 'The Executive Branch & Federal Budget', align: 'TCI Lessons 13–14 • Chief Executives, Cabinet Agencies, Taxes & Public Budget Priorities', project: 'Executive Agencies & Federal Budget Trade-Off Analysis' },
+          { u: 6, start: '2027-03-22', end: '2027-04-18', dates: 'Mar 22 – Apr 14, 2027', sessions: '8 Sessions', title: 'The Judicial Branch & Criminal Justice', align: 'TCI Lessons 15–16 • Federal/State Courts, Judicial Review, 4th/5th/6th/8th Amendments', project: 'Constitutional Case Brief & Due Process Scenario Portfolio' },
+          { u: 7, start: '2027-04-19', end: '2027-05-02', dates: 'Apr 19 – Apr 28, 2027', sessions: '4 Sessions', title: 'The United States and the World', align: 'TCI Lessons 17–18 • Foreign Policy Powers, Diplomacy, Free Trade vs. Protectionism & Global Orgs', project: 'Foreign Policy & Global Trade Readiness Matrix' },
+          { u: 8, start: '2027-05-03', end: '2027-05-31', dates: 'May 3 – May 12, 2027', sessions: '4 Sessions', title: 'Civic Resources & Florida Civics EOC Synthesis', align: 'TCI Lesson 19 & Cumulative Units 1–8 EOC Mastery Review', project: 'Evidence-Based Community Civic Action Showcase & Mock EOC' }
+        ]
+      },
+      {
+        id: 'marine-bio',
+        title: 'Marine Biology',
+        dept: 'Science',
+        deptClass: 'dept-science',
+        grades: 'Grade 9',
+        schedule: 'Mon & Wed • 60 Min • 70 Hours',
+        alignment: 'NGSS High School Life & Earth Systems (HS-LS2, HS-ESS2, HS-ESS3, HS-ETS1)',
+        summary: 'Investigate ocean basins, coastal and deep-sea habitats, marine invertebrates and vertebrates, biodiversity adaptations, seawater chemistry, physical oceanography, and evidence-based marine conservation.',
+        gameFilter: 'marine',
+        grading: [
+          { name: 'Unit Tests & Quizzes', pct: 35, color: '#2dd4bf' },
+          { name: 'Research Projects, Field Guides & Presentations', pct: 30, color: '#e5ad43' },
+          { name: 'Laboratory Investigations & Virtual ROV Expeditions', pct: 20, color: '#38bdf8' },
+          { name: 'Homework & Weekly Classwork Packets', pct: 10, color: '#fb923c' },
+          { name: 'Scientific Participation & Lab Safety Engagement', pct: 5, color: '#94a3b8' }
+        ],
+        materials: [
+          'Approved Marine Biology digital/print readings & Google Classroom Lesson Packets',
+          'Dedicated Science / Laboratory Notebook & Binder for data tables and CER reports',
+          'Ruler, calculator, colored pencils, and school-provided laboratory safety goggles',
+          'Chromebook or tablet for HTML5 Ocean Expedition virtual labs (Units 1–4)'
+        ],
+        routine: [
+          ['00:00–00:05', 'Entry Task, Specimen Observation, or Retrieval Warm-Up'],
+          ['00:05–00:20', 'Direct Instruction, Ocean System Modeling & Concept Notes'],
+          ['00:20–00:50', 'Wet-Lab Investigation, ROV Simulation, Data Graphing, or Project Workshop'],
+          ['00:50–00:55', 'Claim-Evidence-Reasoning (CER) Discussion & Conservation Connection'],
+          ['00:55–01:00', 'Exit Ticket & Upcoming Lab / Milestone Check']
+        ],
+        units: [
+          { u: 1, start: '2026-08-10', end: '2026-10-06', dates: 'Sep 7 – Oct 5, 2026', sessions: '9 Sessions', title: 'Introduction to Marine Biology & Ocean Systems', align: 'Ocean Basins, Bathymetry Zones, ROV Mapping, Tides, Waves & Currents', project: 'Ocean Explorers’ Briefing & E/V Nautilus Expedition', gameUrl: 'https://profjoelnewman.github.io/Marine-bio-games/Marine_Bio_Unit1_Ocean_Systems_Expedition.html' },
+          { u: 2, start: '2026-10-07', end: '2026-11-17', dates: 'Oct 7 – Nov 16, 2026', sessions: '10 Sessions', title: 'Marine Ecosystems and Habitats', align: 'Estuaries, Mangroves, Coral Reefs, Kelp Forests, Intertidal Zones & Hydrothermal Vents', project: 'Marine Habitat Field Guide & R/V EcoPulse Expedition', gameUrl: 'https://profjoelnewman.github.io/Marine-bio-games/Marine_Bio_Unit2_Ecosystems_Expedition.html' },
+          { u: 3, start: '2026-11-18', end: '2027-01-10', dates: 'Nov 18, 2026 – Jan 6, 2027', sessions: '8 Sessions', title: 'Marine Organisms — Invertebrates', align: 'Porifera, Cnidarians, Mollusks, Worms, Crustaceans, Echinoderms & Reef Engineers', project: 'Invertebrate Species Profile & R/V Pelagia ROV Lab', gameUrl: 'https://profjoelnewman.github.io/Marine-bio-games/Marine_Bio_Unit3_ROV_Expedition.html' },
+          { u: 4, start: '2027-01-11', end: '2027-02-09', dates: 'Jan 11 – Feb 8, 2027', sessions: '9 Sessions', title: 'Marine Organisms — Vertebrates', align: 'Sharks, Rays, Bony Fishes, Sea Turtles, Seabirds, Marine Mammals & Bycatch Prevention', project: 'Vertebrate Survival Story & R/V Cetacea Odyssey', gameUrl: 'https://profjoelnewman.github.io/Marine-bio-games/Marine_Bio_Unit4_Vertebrates_Expedition.html' },
+          { u: 5, start: '2027-02-10', end: '2027-03-07', dates: 'Feb 10 – Mar 3, 2027', sessions: '7 Sessions', title: 'Marine Biodiversity and Adaptations', align: 'Genetic, Species & Ecosystem Diversity, Structural/Physiological Adaptations & Resilience', project: 'Adaptation & Biodiversity CER Challenge' },
+          { u: 6, start: '2027-03-08', end: '2027-04-11', dates: 'Mar 8 – Mar 31, 2027', sessions: '8 Sessions', title: 'Ocean Chemistry & Physical Oceanography', align: 'Salinity, Density, Dissolved Gases, pH, Carbon Cycle, Acidification & Upwelling', project: 'Ocean Conditions Data & Graphing Investigation' },
+          { u: 7, start: '2027-04-12', end: '2027-05-05', dates: 'Apr 12 – May 5, 2027', sessions: '8 Sessions', title: 'Marine Conservation and Human Impacts', align: 'Plastics, Oil Spills, Overfishing, Habitat Restoration, MPAs & Stakeholder Trade-Offs', project: 'Conservation Solutions Summit Proposal & Presentation' },
+          { u: 8, start: '2027-05-06', end: '2027-05-31', dates: 'May 5 – May 12, 2027', sessions: '4 Sessions', title: 'Climate Change, Sustainability & Ocean Futures', align: 'Ocean Warming, Coral Bleaching, Sea-Level Trends & Sustainable Action Plans', project: 'Culminating Ocean Futures Sustainability Plan' }
+        ]
+      },
+      {
+        id: 'algebra-1',
+        title: 'High School Algebra 1',
+        dept: 'Mathematics',
+        deptClass: 'dept-math',
+        grades: 'Grades 8–9',
+        schedule: 'Mon & Wed • 60 Min • 68 Sessions',
+        alignment: 'Big Ideas Math Florida B.E.S.T. Algebra 1 (Ch. 1–10) • FL Algebra 1 EOC & IXL',
+        summary: 'Build procedural fluency and real-world modeling across linear equations and inequalities, functions, bivariate regression, linear systems, rational exponents, exponential finance, polynomials, quadratics, and statistics.',
+        grading: [
+          { name: 'Summative Unit Assessments & Mock EOC', pct: 40, color: '#60a5fa' },
+          { name: 'Unit Inquiry & Applied Modeling Projects (8)', pct: 25, color: '#e5ad43' },
+          { name: 'Daily Student Lesson Packets & Partner Labs', pct: 20, color: '#34d399' },
+          { name: 'Independent Practice, IXL (80+) & Exit Tickets', pct: 15, color: '#fb923c' }
+        ],
+        materials: [
+          'Big Ideas Math Florida B.E.S.T. Algebra 1 chapters & Daily Student Lesson Packets',
+          'Graph paper notebook, binder, pencils, straightedge, and scientific/graphing calculator',
+          'IXL account for weekly Florida B.E.S.T. Algebra 1 skill checkpoints',
+          'Full algebraic step-by-step justification required on all assessments'
+        ],
+        routine: [
+          ['00:00–00:08', 'Bellringer & Spiral Algebraic Retrieval Warm-Up'],
+          ['00:08–00:25', 'Direct Instruction, Concept Annotation & Worked Examples'],
+          ['00:25–00:42', 'Collaborative Problem-Solving Lab & Video Concept Check'],
+          ['00:42–00:53', 'Independent 6-Problem Practice Set & Targeted IXL Coaching'],
+          ['00:53–01:00', 'Error Analysis Discussion & Formative Exit Ticket']
+        ],
+        units: [
+          { u: 1, start: '2026-08-10', end: '2026-09-13', dates: 'Aug 10 – Sep 9, 2026', sessions: '9 Sessions', title: 'Solving Linear Equations & Inequalities', align: 'Big Ideas Ch. 1–2 • MA.912.AR.1.1, AR.1.2, AR.2.1, AR.2.6, AR.4.1', project: 'Small Business Launch Budget & Pricing Portfolio' },
+          { u: 2, start: '2026-09-14', end: '2026-10-18', dates: 'Sep 14 – Oct 14, 2026', sessions: '10 Sessions', title: 'Linear Functions and Graphing', align: 'Big Ideas Ch. 3 (3.1–3.8) • Domain/Range, Slope, Transformations & Absolute Value', project: 'Linear Rate of Change & Coordinate Art Blueprint' },
+          { u: 3, start: '2026-10-19', end: '2026-11-29', dates: 'Oct 19 – Nov 18, 2026', sessions: '9 Sessions', title: 'Writing Linear Functions & Modeling Data', align: 'Big Ideas Ch. 4 (4.1–4.7) • Point-Slope, Parallel/Perpendicular, Scatter Plots & Residuals', project: 'Bivariate Scatter Plot & Linear Regression Forecasting Lab' },
+          { u: 4, start: '2026-11-30', end: '2027-01-31', dates: 'Nov 30, 2026 – Jan 27, 2027', sessions: '13 Sessions', title: 'Systems of Linear Equations & Inequalities', align: 'Big Ideas Ch. 5 (5.1–5.7) • Substitution, Elimination & Feasible Region Graphing', project: 'Business Resource Optimization & Feasible Region Analysis' },
+          { u: 5, start: '2027-02-01', end: '2027-02-28', dates: 'Feb 1 – Feb 24, 2027', sessions: '7 Sessions', title: 'Exponents, Radicals & Exponential Functions', align: 'Big Ideas Ch. 6 & 9.1 • Rational Exponents, Radicals, Growth/Decay & Compound Interest', project: 'Compound Interest, Depreciation & Population Modeling Lab' },
+          { u: 6, start: '2027-03-01', end: '2027-04-04', dates: 'Mar 1 – Mar 31, 2027', sessions: '8 Sessions', title: 'Polynomial Operations and Factoring', align: 'Big Ideas Ch. 7 (7.1–7.8) • Adding, Multiplying, Special Products & Factoring Trinomials', project: 'Architectural Area & Polynomial Blueprint Design' },
+          { u: 7, start: '2027-04-05', end: '2027-05-02', dates: 'Apr 5 – Apr 28, 2027', sessions: '8 Sessions', title: 'Quadratic Functions and Equations', align: 'Big Ideas Ch. 8 & 9.2–9.5 • Vertex Form, Completing the Square & Quadratic Formula', project: 'Projectile Motion & Parabolic Trajectory Engineering Lab' },
+          { u: 8, start: '2027-05-03', end: '2027-05-31', dates: 'May 3 – May 12, 2027', sessions: '4 Sessions', title: 'Data Displays & Cumulative Algebra 1 EOC Review', align: 'Big Ideas Ch. 10 (10.1–10.4) & Full-Year Florida B.E.S.T. EOC Synthesis', project: 'Statistical Survey, Box Plot & Two-Way Table Analysis' }
+        ]
+      },
+      {
+        id: 'geometry',
+        title: 'High School Geometry',
+        dept: 'Mathematics',
+        deptClass: 'dept-math',
+        grades: 'Grades 9–10',
+        schedule: 'Mon & Wed • 60 Min • 68 Sessions',
+        alignment: 'Big Ideas Math Florida Geometry (Ch. 1–11) • FL Geometry EOC & IXL',
+        summary: 'Connect visual spatial reasoning, formal deductive logic, coordinate proofs, rigid transformations, congruent and similar triangles, right-triangle trigonometry, circles, and 3D engineering volume.',
+        grading: [
+          { name: 'Summative Unit Assessments & Mock EOC', pct: 40, color: '#60a5fa' },
+          { name: 'Unit Engineering & Formal Proof Portfolios (8)', pct: 25, color: '#e5ad43' },
+          { name: 'Daily Lesson Packets, Constructions & Proof Labs', pct: 20, color: '#34d399' },
+          { name: 'Independent Practice, IXL (80+) & Exit Tickets', pct: 15, color: '#fb923c' }
+        ],
+        materials: [
+          'Big Ideas Math Florida Geometry chapters & Daily Student Lesson Packets',
+          'Compass, protractor, straightedge/ruler, graph notebook, and scientific calculator',
+          'IXL account for aligned MA.912.GR, MA.912.T, and MA.912.LT skill practice',
+          'Marked diagrams and theorem/postulate justifications required on all proofs'
+        ],
+        routine: [
+          ['00:00–00:08', 'Bellringer & Geometric / Algebraic Warm-Up'],
+          ['00:08–00:25', 'Postulates, Theorems, Compass Constructions & Worked Proofs'],
+          ['00:25–00:42', 'Partner Two-Column / Coordinate Proof Workshop & Video Check'],
+          ['00:42–00:53', 'Independent 6-Problem Geometry Practice & IXL Coaching'],
+          ['00:53–01:00', 'Proof Critique & Florida Geometry EOC Exit Ticket']
+        ],
+        units: [
+          { u: 1, start: '2026-08-10', end: '2026-09-13', dates: 'Aug 10 – Sep 9, 2026', sessions: '9 Sessions', title: 'Basics of Geometry & Deductive Reasoning', align: 'Big Ideas Ch. 1–2 • Points/Lines/Planes, Distance/Midpoint, Logic & Conditional Proofs', project: 'Architectural Campus Survey & Formal Proof Portfolio' },
+          { u: 2, start: '2026-09-14', end: '2026-10-18', dates: 'Sep 14 – Oct 14, 2026', sessions: '10 Sessions', title: 'Parallel and Perpendicular Lines', align: 'Big Ideas Ch. 3 (3.1–3.5) • Transversals, Angle Pair Theorems & Coordinate Slopes', project: 'Urban City Grid & Transit Corridor Blueprint' },
+          { u: 3, start: '2026-10-19', end: '2026-11-29', dates: 'Oct 19 – Nov 18, 2026', sessions: '9 Sessions', title: 'Transformations, Rigid Motions & Similarity', align: 'Big Ideas Ch. 4 (4.1–4.6) • Translations, Reflections, Rotations, Dilations & Congruence', project: 'Coordinate Animation & Symmetry Logo Portfolio' },
+          { u: 4, start: '2026-11-30', end: '2027-01-31', dates: 'Nov 30, 2026 – Jan 27, 2027', sessions: '13 Sessions', title: 'Congruent Triangles & Triangle Relationships', align: 'Big Ideas Ch. 5–6 • SAS/SSS/ASA/AAS/HL, CPCTC, Circumcenter, Incenter, Centroid & Hinges', project: 'Bridge Truss & Triangle Centers Engineering Lab' },
+          { u: 5, start: '2027-02-01', end: '2027-02-28', dates: 'Feb 1 – Feb 24, 2027', sessions: '7 Sessions', title: 'Quadrilaterals, Polygons & Triangle Similarity', align: 'Big Ideas Ch. 7–8 • Parallelograms, Trapezoids, Kites, AA/SAS/SSS Similarity & Proportionality', project: 'Architectural Polygon Blueprint & Indirect Measurement Lab' },
+          { u: 6, start: '2027-03-01', end: '2027-04-04', dates: 'Mar 1 – Mar 31, 2027', sessions: '8 Sessions', title: 'Right Triangles and Trigonometry', align: 'Big Ideas Ch. 9 (9.1–9.7) • Pythagorean, Special Right Triangles, SOHCAHTOA, Sine/Cosine Laws', project: 'Clinometer Surveying & Triangulation Engineering Portfolio' },
+          { u: 7, start: '2027-04-05', end: '2027-05-02', dates: 'Apr 5 – Apr 28, 2027', sessions: '8 Sessions', title: 'Circles: Arcs, Angles, Segments & Equations', align: 'Big Ideas Ch. 10 (10.1–10.7) • Tangents, Chords, Inscribed Angles & Coordinate Circle Equations', project: 'Circular Radar & Emergency Geofencing Engineering Lab' },
+          { u: 8, start: '2027-05-03', end: '2027-05-31', dates: 'May 3 – May 12, 2027', sessions: '4 Sessions', title: 'Area, 3D Volume & Cumulative Geometry EOC Review', align: 'Big Ideas Ch. 11 (11.1–11.8) • Sectors, Prisms, Cylinders, Pyramids, Cones, Spheres & Density', project: '3D Packaging, Composite Silo & Scale-Model Lab' }
+        ]
+      },
+      {
+        id: 'algebra-2',
+        title: 'High School Algebra 2',
+        dept: 'Mathematics',
+        deptClass: 'dept-math',
+        grades: 'Grades 10–11',
+        schedule: 'Mon & Wed • 60 Min • 68 Sessions',
+        alignment: 'Big Ideas Math Florida B.E.S.T. Algebra 2 (Ch. 1–10) & Official IXL Skill Plan',
+        summary: 'Advance into piecewise and parent transformations, complex numbers, higher-degree polynomials, radical and inverse functions, exponential and logarithmic modeling, rational equations, probability, and matrix cryptography.',
+        grading: [
+          { name: 'Summative Unit Assessments & Final Exam', pct: 40, color: '#60a5fa' },
+          { name: 'Unit Applied Quantitative Modeling Projects (8)', pct: 25, color: '#e5ad43' },
+          { name: 'Classwork Packets & Collaborative Function Labs', pct: 20, color: '#34d399' },
+          { name: 'Independent Practice, IXL (80+) & Exit Tickets', pct: 15, color: '#fb923c' }
+        ],
+        materials: [
+          'Big Ideas Math Florida B.E.S.T. Algebra 2 chapters & Daily Student Lesson Packets',
+          'Graphing notebook, binder, and graphing/scientific calculator',
+          'IXL account for aligned MA.912.AR, F, NSO, FL, and DP skill mastery',
+          'Domain restrictions and extraneous-solution checks required on radical/rational/log equations'
+        ],
+        routine: [
+          ['00:00–00:08', 'Bellringer & Function / Graphical Retrieval Warm-Up'],
+          ['00:08–00:25', 'Concept Annotation, Function Behavior & Worked Examples'],
+          ['00:25–00:42', 'Collaborative Modeling Table & Video Concept Check'],
+          ['00:42–00:53', 'Independent 6-Problem Practice Set & Targeted IXL Coaching'],
+          ['00:53–01:00', 'Synthesis Discussion & Formative Exit Ticket']
+        ],
+        units: [
+          { u: 1, start: '2026-08-10', end: '2026-09-13', dates: 'Aug 10 – Sep 9, 2026', sessions: '9 Sessions', title: 'Functions, Transformations & Piecewise Models', align: 'Big Ideas Ch. 1 (1.1–1.6) • Parent Families, Transformations, Absolute Value & 3-Variable Systems', project: 'Tiered Utility Pricing & Piecewise Optimization Lab' },
+          { u: 2, start: '2026-09-14', end: '2026-10-18', dates: 'Sep 14 – Oct 14, 2026', sessions: '10 Sessions', title: 'Quadratic Functions, Complex Numbers & Nonlinear Systems', align: 'Big Ideas Ch. 2–3 • Focus/Directrix, Complex Operations (a+bi), Discriminant & Nonlinear Systems', project: 'Parabolic Suspension Bridge & Trajectory Optimization Lab' },
+          { u: 3, start: '2026-10-19', end: '2026-11-29', dates: 'Oct 19 – Nov 18, 2026', sessions: '9 Sessions', title: 'Polynomial Functions, Operations, Factoring & Zeros', align: 'Big Ideas Ch. 4 (4.1–4.8) • End Behavior, Synthetic Division, Remainder & Fundamental Theorem', project: 'Roller Coaster Polynomial Track & Volume Optimization Lab' },
+          { u: 4, start: '2026-11-30', end: '2027-01-31', dates: 'Nov 30, 2026 – Jan 27, 2027', sessions: '13 Sessions', title: 'Rational Exponents, Radicals & Function Inverses', align: 'Big Ideas Ch. 5 (5.1–5.8) • nth Roots, Radical Equations, Function Composition & Inverses', project: 'Pendulum Period, Escape Velocity & Composition Lab' },
+          { u: 5, start: '2027-02-01', end: '2027-02-28', dates: 'Feb 1 – Feb 24, 2027', sessions: '7 Sessions', title: 'Exponential & Logarithmic Functions and Finance', align: 'Big Ideas Ch. 6 (6.1–6.7) • Euler’s e, Logarithm Laws, Exponential/Log Equations & Regression', project: 'Financial Compounding & Radiocarbon Dating Modeling Lab' },
+          { u: 6, start: '2027-03-01', end: '2027-04-04', dates: 'Mar 1 – Mar 31, 2027', sessions: '8 Sessions', title: 'Rational Functions, Expressions & Equations', align: 'Big Ideas Ch. 7 (7.1–7.6) • Asymptotes, Complex Fractions & Rational Equations', project: 'Combined Work-Rate, Average Cost & Thin-Lens Optics Lab' },
+          { u: 7, start: '2027-04-05', end: '2027-05-02', dates: 'Apr 5 – Apr 28, 2027', sessions: '8 Sessions', title: 'Probability, Combinatorics & Sequences', align: 'Big Ideas Ch. 8–9 • Conditional Probability, Two-Way Tables, Permutations & Series', project: 'Medical Diagnostic Probability & Sequence Modeling Lab' },
+          { u: 8, start: '2027-05-03', end: '2027-05-31', dates: 'May 3 – May 12, 2027', sessions: '4 Sessions', title: 'Matrices, Determinants & Cumulative Synthesis', align: 'Big Ideas Ch. 10 (10.1–10.4) • Matrix Operations, Inverses & Cumulative FL B.E.S.T. Review', project: 'Hill Cipher Matrix Cryptography & Linear Systems Lab' }
+        ]
+      },
+      {
+        id: 'ela-11',
+        title: 'High School 11th Grade ELA',
+        dept: 'English Language Arts',
+        deptClass: 'dept-ela',
+        grades: 'Grade 11 (Juniors)',
+        schedule: 'Mon & Wed • 60 Min • 68 Sessions',
+        alignment: 'StudySync ELA Florida Grade 11 • HMH Collections • FL B.E.S.T. 3-Strand Plan & IXL',
+        summary: 'American & Classical Literature, Rhetoric, and Research Composition. Every session simultaneously weaves Reading (ELA.11.R), Communication/Grammar/MLA 9th Edition (ELA.11.C), and Etymology/Vocabulary (ELA.11.V).',
+        grading: [
+          { name: 'Summative 3-Strand Unit Assessments & Final Exam', pct: 35, color: '#fb923c' },
+          { name: 'Unit Capstone Writing, MLA Research & Oral Portfolios', pct: 30, color: '#e5ad43' },
+          { name: 'Daily 3-Strand Lesson Packets & Synthesis Labs', pct: 20, color: '#38bdf8' },
+          { name: 'Independent Practice, IXL (80+) & Exit Tickets', pct: 15, color: '#34d399' }
+        ],
+        materials: [
+          'StudySync Florida Grade 11 & HMH Collections anchor texts (Bradford, Declaration, Walden, Gatsby, Crucible, Harlem Renaissance, Cicero, MLK Jr.)',
+          'Daily 3-Strand Student Lesson Packets (.docx) & MLA 9th Edition Citation Guide',
+          'Dedicated ELA composition notebook / binder & highlighters for close-reading annotation',
+          'IXL Grade 11 ELA skill plan access'
+        ],
+        routine: [
+          ['00:00–00:08', '3-Strand Bellringer (Quote Analysis + Grammar Edit + Root Word)'],
+          ['00:08–00:26', 'Simultaneous Close Reading (R), Rhetoric/Grammar (C) & Lexicon (V)'],
+          ['00:26–00:40', 'Collaborative 3-Strand Synthesis Workshop & Video Seminar'],
+          ['00:40–00:53', 'Analytical / Argumentative Drafting & Targeted IXL Practice'],
+          ['00:53–01:00', 'Socratic Seminar Discourse & 3-Strand Formative Exit Ticket']
+        ],
+        units: [
+          { u: 1, start: '2026-08-10', end: '2026-09-13', dates: 'Aug 10 – Sep 9, 2026', sessions: '9 Sessions', title: 'Breaking Away — Early America & Foundational Rhetoric', align: 'Bradford, Wheatley, Declaration of Independence, Federalist Papers & The Crucible', project: 'Comparative Literary & Foundational Rhetoric Portfolio' },
+          { u: 2, start: '2026-09-14', end: '2026-10-18', dates: 'Sep 14 – Oct 14, 2026', sessions: '10 Sessions', title: 'The Highway — Transcendentalism & Classical Oratory', align: 'Emerson, Thoreau’s Walden, Whitman, Dickinson & Classical Persuasive Structure', project: 'Informative & Comparative Research Portfolio' },
+          { u: 3, start: '2026-10-19', end: '2026-11-29', dates: 'Oct 19 – Nov 18, 2026', sessions: '9 Sessions', title: 'Sunshine State of Mind — Florida Voices & Poetry', align: 'Hurston, Florida Historical Voices, Poetic Form, Figurative Nuance & Argument', project: 'Florida Cultural & Historical Argument Essay + Oral Debate' },
+          { u: 4, start: '2026-11-30', end: '2027-01-31', dates: 'Nov 30, 2026 – Jan 27, 2027', sessions: '13 Sessions', title: 'Living the Dream — Harlem Renaissance & MLA Research', align: 'Douglass, Hughes, Hansberry, Wilson & MLA 9th Edition Source Integration', project: 'MLA 9th Edition Literary/Historical Research Paper & Defense' },
+          { u: 5, start: '2027-02-01', end: '2027-02-28', dates: 'Feb 1 – Feb 24, 2027', sessions: '7 Sessions', title: 'The Wars We Wage — The Great Gatsby & Argument', align: 'Fitzgerald’s The Great Gatsby, Pericles, Modern Oratory & Logical Fallacies', project: 'American Dream Literary Criticism & Oratory Portfolio' },
+          { u: 6, start: '2027-03-01', end: '2027-04-04', dates: 'Mar 1 – Mar 31, 2027', sessions: '8 Sessions', title: 'With Malice Toward None — Civil Rights & Cicero', align: 'Lincoln, Cicero’s De Officiis, MLK Jr., Brown v. Board & Constitutional Rhetoric', project: 'Oral Argumentative Speech & Rhetorical Manuscript' },
+          { u: 7, start: '2027-04-05', end: '2027-05-02', dates: 'Apr 5 – Apr 28, 2027', sessions: '8 Sessions', title: 'An Age of Realism & The Modern World — Law & Ethics', align: 'Twain, Chopin, Investigative Nonfiction, Tinker v. Des Moines & Ethical Inquiry', project: 'Constitutional & Bioethical Research Argument + Narrative' },
+          { u: 8, start: '2027-05-03', end: '2027-05-31', dates: 'May 3 – May 12, 2027', sessions: '4 Sessions', title: 'Junior Capstone — American Literary Synthesis', align: 'Cumulative StudySync & FL B.E.S.T. ELA.11.R / C / V Mastery', project: 'Junior Synthesis Essay, Multimedia Deck & Senior Portfolio' }
+        ]
+      },
+      {
+        id: 'ela-12',
+        title: 'High School 12th Grade ELA',
+        dept: 'English Language Arts',
+        deptClass: 'dept-ela',
+        grades: 'Grade 12 (Seniors)',
+        schedule: 'Mon & Wed • 60 Min • 68 Sessions',
+        alignment: 'StudySync ELA Florida Grade 12 • HMH Collections • FL B.E.S.T. 3-Strand Plan & IXL',
+        summary: 'Senior British, World & Comparative Literature, Rhetoric, and University Seminar Composition across Beowulf, Chaucer, Shakespeare’s Hamlet, Swift, Frankenstein, Modernism, and MLA 9th Edition scholarship.',
+        grading: [
+          { name: 'Summative 3-Strand Unit Assessments & Final Exam', pct: 35, color: '#fb923c' },
+          { name: 'Senior Capstone Writing, MLA Research & Oratory', pct: 30, color: '#e5ad43' },
+          { name: 'Daily 3-Strand Lesson Packets & Seminar Labs', pct: 20, color: '#38bdf8' },
+          { name: 'Independent Practice, IXL (80+) & Exit Tickets', pct: 15, color: '#34d399' }
+        ],
+        materials: [
+          'StudySync Florida Grade 12 & HMH Collections anchor texts (Beowulf, Chaucer, Hamlet, Swift, Frankenstein, Wordsworth, Woolf, Orwell)',
+          'Daily 3-Strand Student Lesson Packets (.docx) & MLA 9th Edition Research Handbook',
+          'Senior Seminar binder / notebook for close reading, clause architecture & etymology',
+          'IXL Grade 12 ELA college-readiness skill plan access'
+        ],
+        routine: [
+          ['00:00–00:08', '3-Strand Bellringer (Close Reading + Clause Convention + Etymology)'],
+          ['00:08–00:26', 'Simultaneous Seminar Reading (R), Rhetoric/Style (C) & Nuance (V)'],
+          ['00:26–00:40', 'Collaborative 3-Strand Synthesis Matrix & Video Critique'],
+          ['00:40–00:53', 'University-Style Analytical Composition & IXL Mastery'],
+          ['00:53–01:00', 'Socratic Colloquium & 3-Strand Formative Exit Ticket']
+        ],
+        units: [
+          { u: 1, start: '2026-08-10', end: '2026-09-13', dates: 'Aug 10 – Sep 9, 2026', sessions: '9 Sessions', title: 'What’s Next? — Identity, Purpose & Rhetoric', align: 'StudySync Unit 1 • Argument Evaluation, Personal Voice & College/Career Rhetoric', project: 'College/Career Personal Statement & Rhetorical Portfolio' },
+          { u: 2, start: '2026-09-14', end: '2026-10-18', dates: 'Sep 14 – Oct 14, 2026', sessions: '10 Sessions', title: 'Uncovering Truth — Beowulf, Chaucer & Hamlet', align: 'StudySync Unit 2 • Epic Heroism, Medieval Satire & Shakespearean Tragedy', project: 'Dramatic Soliloquy, Satirical Frame Tale & Criticism Portfolio' },
+          { u: 3, start: '2026-10-19', end: '2026-11-29', dates: 'Oct 19 – Nov 18, 2026', sessions: '9 Sessions', title: 'Against the Wind — Satire, Rhetoric & MLA Research', align: 'StudySync Unit 3 • Swiftian Satire, Revolutionary Rhetoric & Constitutional Law', project: 'MLA 9th Edition Constitutional/Historical Research Paper' },
+          { u: 4, start: '2026-11-30', end: '2027-01-31', dates: 'Nov 30, 2026 – Jan 27, 2027', sessions: '13 Sessions', title: 'Sculpting Reality — Romanticism, Frankenstein & Walden', align: 'StudySync Unit 4 • Mary Shelley’s Frankenstein, Wordsworth, Keats, Brontë & Thoreau', project: 'Intertextual Literary Analysis Essay (Romantic & Gothic)' },
+          { u: 5, start: '2027-02-01', end: '2027-02-28', dates: 'Feb 1 – Feb 24, 2027', sessions: '7 Sessions', title: 'Fractured Selves — Modernism, Oratory & Synthesis', align: 'StudySync Unit 5 • Woolf, Eliot, Kafka, Wartime Oratory & Research Synthesis', project: 'Modernist Literary Critique & MLA Synthesis Essay' },
+          { u: 6, start: '2027-03-01', end: '2027-04-04', dates: 'Mar 1 – Mar 31, 2027', sessions: '8 Sessions', title: 'Times of Transition — Postcolonial Voices & Oratory', align: 'StudySync Unit 6 • Orwell, Kincaid, Morrison, Cognitive Science & Oral Argument', project: 'Persuasive Oral Keynote Address & Multimedia Deck' },
+          { u: 7, start: '2027-04-05', end: '2027-05-02', dates: 'Apr 5 – Apr 28, 2027', sessions: '8 Sessions', title: 'Voices of Protest, Justice, Nature & Conventions', align: 'HMH Collections 2–6 • Civic Discourse, Environmental Essays & Advanced Syntax', project: 'Civic Policy Debate Brief & Reflective Nature Portfolio' },
+          { u: 8, start: '2027-05-03', end: '2027-05-31', dates: 'May 3 – May 12, 2027', sessions: '4 Sessions', title: 'Senior Capstone & FL B.E.S.T. ELA Synthesis', align: 'Full-Course Literary & Rhetorical Synthesis (ELA.12.R / C / V)', project: 'Senior Digital Multimedia Publication & Oral Colloquium Defense' }
+        ]
+      }
+    ];
+
+    const INTERACTIVE_GAMES = [
+      {
+        id: 'civics-u1',
+        cat: 'civics',
+        artClass: 'art-civ1',
+        badge: 'Civics • Unit 1',
+        meta: 'TCI Lessons 1–2 • Code CIV1',
+        title: 'Realm of Authority',
+        sub: 'Power, Authority & Government',
+        desc: 'Explore emerald highlands and the Royal Keep to distinguish informal power from formal authority, Weber’s legitimacy, and economic systems.',
+        url: 'https://profjoelnewman.github.io/USCIVICS-Games/Civics_Unit1_Power_Authority_Adventure.html'
+      },
+      {
+        id: 'civics-u2',
+        cat: 'civics',
+        artClass: 'art-civ2',
+        badge: 'Civics • Unit 2',
+        meta: 'TCI Lessons 3–6 • Code CIV2',
+        title: 'Sanctum of the Founders',
+        sub: 'Foundations & U.S. Constitution',
+        desc: 'Journey through 1787 Philadelphia and Independence Harbor to master the Declaration, Constitutional compromises, Bill of Rights, and Federalism.',
+        url: 'https://profjoelnewman.github.io/USCIVICS-Games/Civics_Unit2_Foundations_Constitution_Adventure.html'
+      },
+      {
+        id: 'civics-u3',
+        cat: 'civics',
+        artClass: 'art-civ3',
+        badge: 'Civics • Unit 3',
+        meta: 'TCI Lessons 7–10 • Code CIV3',
+        title: 'Crossroads of the Electorate',
+        sub: 'Political Participation & Elections',
+        desc: 'Navigate Suffrage Lighthouse to master citizenship, naturalization, political parties, PACs, SIFT media literacy, and Electoral College strategy.',
+        url: 'https://profjoelnewman.github.io/USCIVICS-Games/Civics_Unit3_Political_Participation_Adventure.html'
+      },
+      {
+        id: 'civics-u4',
+        cat: 'civics',
+        artClass: 'art-civ4',
+        badge: 'Civics • Unit 4',
+        meta: 'TCI Lessons 11–12 • Code CIV4',
+        title: 'Citadel of Article I',
+        sub: 'The Legislative Branch',
+        desc: 'Step onto Capitol Hill to navigate House vs. Senate bicameralism, Census apportionment, Section 8 powers, lawmaking, and the Florida Legislature.',
+        url: 'https://profjoelnewman.github.io/USCIVICS-Games/Civics_Unit4_Legislative_Branch_Adventure.html'
+      },
+      {
+        id: 'marine-u1',
+        cat: 'marine',
+        artClass: 'art-mb1',
+        badge: 'Marine Bio • Unit 1',
+        meta: 'Sep 7 – Oct 5 • 100-Pt Lab',
+        title: 'E/V Nautilus Command',
+        sub: 'Global Ocean Systems & Bathymetry',
+        desc: 'Command multibeam sonar bathymetry mapping, run pycnocline salinity-density wet-labs, resolve research crises, and complete your CER briefing.',
+        url: 'https://profjoelnewman.github.io/Marine-bio-games/Marine_Bio_Unit1_Ocean_Systems_Expedition.html'
+      },
+      {
+        id: 'marine-u2',
+        cat: 'marine',
+        artClass: 'art-mb2',
+        badge: 'Marine Bio • Unit 2',
+        meta: 'Oct 7 – Nov 16 • 100-Pt Lab',
+        title: 'R/V EcoPulse Expedition',
+        sub: 'Marine Ecosystems & Trophic Cascades',
+        desc: 'Investigate coastal wetlands, kelp forest trophic cascades, intertidal zonation, coral symbiosis, hydrothermal vents, and 10% energy transfer.',
+        url: 'https://profjoelnewman.github.io/Marine-bio-games/Marine_Bio_Unit2_Ecosystems_Expedition.html'
+      },
+      {
+        id: 'marine-u3',
+        cat: 'marine',
+        artClass: 'art-mb3',
+        badge: 'Marine Bio • Unit 3',
+        meta: 'Nov 18 – Jan 6 • 100-Pt Lab',
+        title: 'R/V Pelagia ROV Dive',
+        sub: 'Marine Invertebrate Phyla & Keys',
+        desc: 'Pilot a deep-sea ROV to sample invertebrate phyla, apply dichotomous classification keys, analyze reef engineers, and submit your CER report.',
+        url: 'https://profjoelnewman.github.io/Marine-bio-games/Marine_Bio_Unit3_ROV_Expedition.html'
+      },
+      {
+        id: 'marine-u4',
+        cat: 'marine',
+        artClass: 'art-mb4',
+        badge: 'Marine Bio • Unit 4',
+        meta: 'Jan 11 – Feb 8 • 100-Pt Lab',
+        title: 'R/V Cetacea Odyssey',
+        sub: 'Vertebrate Bio-Logging & Conservation',
+        desc: 'Track sharks, sea turtles, seabirds, and marine mammals while testing comparative physiology and fisheries bycatch engineering solutions.',
+        url: 'https://profjoelnewman.github.io/Marine-bio-games/Marine_Bio_Unit4_Vertebrates_Expedition.html'
+      }
+    ];
+
+    /* ==========================================================================
+       DATE-AWARE ACADEMIC PACING & LIVE CLOCK
+       ========================================================================== */
+    function getIsoToday() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function getActiveUnitForCourse(course) {
+      const today = getIsoToday();
+      if (today < '2026-08-10') return course.units[0];
+      if (today > '2027-05-31') return course.units[course.units.length - 1];
+      const match = course.units.find(u => today >= u.start && today <= u.end);
+      return match || course.units[0];
+    }
+
+    function updateHeaderStatus() {
+      const now = new Date();
+      document.getElementById('footerYear').textContent = now.getFullYear();
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const day = now.getDay(); // 1 = Mon, 3 = Wed
+      const statusEl = document.getElementById('dayScheduleStatus');
+      if (day === 1 || day === 3) {
+        statusEl.textContent = 'Mon/Wed Live Class Day';
+      } else if (day === 0 || day === 6) {
+        statusEl.textContent = 'Weekend Review';
+      } else {
+        statusEl.textContent = 'Independent Study & IXL Day';
+      }
+
+      const today = getIsoToday();
+      const termEl = document.getElementById('currentAcademicTermLabel');
+      if (today < '2026-08-10') {
+        termEl.textContent = 'Pre-Term Prep • Launches Aug 10';
+      } else if (today <= '2026-12-20') {
+        const u = getActiveUnitForCourse(COURSES[0]);
+        termEl.textContent = `Fall Semester • Unit ${u.u} Active`;
+      } else if (today <= '2027-01-03') {
+        termEl.textContent = 'Winter Break • Resumes Jan 4';
+      } else if (today <= '2027-05-13') {
+        const u = getActiveUnitForCourse(COURSES[0]);
+        termEl.textContent = `Spring Semester • Unit ${u.u} Active`;
+      } else {
+        termEl.textContent = '2026–2027 Term Complete';
+      }
+    }
+
+    updateHeaderStatus();
+    setInterval(updateHeaderStatus, 15000);
+
+    /* ==========================================================================
+       THEME SWITCHER (DARK / LIGHT)
+       ========================================================================== */
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const sunIcon = document.getElementById('theme-icon-sun');
+    const moonIcon = document.getElementById('theme-icon-moon');
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        sunIcon.style.display = 'none';
+        moonIcon.style.display = 'block';
+      } else {
+        sunIcon.style.display = 'block';
+        moonIcon.style.display = 'none';
+      }
+      try { localStorage.setItem('sca_portal_theme', theme); } catch (e) {}
+      if (typeof drawStaticBackground === 'function' && !gameActive) {
+        drawStaticBackground();
+      }
+    }
+
+    try {
+      const savedTheme = localStorage.getItem('sca_portal_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        applyTheme(savedTheme);
+      }
+    } catch (e) {}
+
+    themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    /* ==========================================================================
+       COPY GOOGLE MEET CODE
+       ========================================================================== */
+    const copyMeetBtn = document.getElementById('copy-meet-code-btn');
+    copyMeetBtn.addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('gyb-mhct-pgh').then(() => {
+          copyMeetBtn.textContent = 'Copied!';
+          setTimeout(() => { copyMeetBtn.textContent = 'Copy'; }, 1800);
+        }).catch(() => {});
+      }
+    });
+
+    /* ==========================================================================
+       RENDER COURSES & INTERACTIVE COURSE INSPECTOR
+       ========================================================================== */
+    let activeDeptFilter = 'all';
+    let searchQuery = '';
+    let selectedCourseId = null;
+    let activeInspectorTab = 'pacing';
+
+    const coursesGrid = document.getElementById('courses-grid');
+    const inspectorEl = document.getElementById('course-inspector');
+    const inspectorDeptBadge = document.getElementById('inspector-dept-badge');
+    const inspectorTitle = document.getElementById('inspector-title');
+    const inspectorSubtitle = document.getElementById('inspector-subtitle');
+    const inspectorUnitsList = document.getElementById('inspector-units-list');
+    const inspectorSyllabusContent = document.getElementById('inspector-syllabus-content');
+    const tabBtnPacing = document.getElementById('tab-btn-pacing');
+    const tabBtnSyllabus = document.getElementById('tab-btn-syllabus');
+    const panelPacing = document.getElementById('panel-pacing');
+    const panelSyllabus = document.getElementById('panel-syllabus');
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCourses() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = COURSES.filter(c => {
+        const matchesDept = activeDeptFilter === 'all' || c.dept === activeDeptFilter;
+        if (!matchesDept) return false;
+        if (!q) return true;
+        const haystack = [
+          c.title, c.dept, c.grades, c.alignment, c.summary,
+          ...c.units.map(u => `${u.title} ${u.align} ${u.project}`)
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        coursesGrid.setAttribute('data-full', 'false');
+        coursesGrid.setAttribute('data-count', '0');
+        coursesGrid.innerHTML = `<div class="empty-state">No courses matched "<strong>${escapeHtml(searchQuery)}</strong>". Clear the search or select "All Courses".</div>`;
+        return;
+      }
+
+      coursesGrid.setAttribute('data-full', String(filtered.length === COURSES.length));
+      coursesGrid.setAttribute('data-count', String(filtered.length));
+
+      coursesGrid.innerHTML = filtered.map(c => {
+        const activeUnit = getActiveUnitForCourse(c);
+        const isSelected = selectedCourseId === c.id;
+        const gameQuickBtn = c.gameFilter
+          ? `<a href="#interactive-labs" class="btn-secondary-course" data-jump-games="${c.gameFilter}" id="course-games-btn-${c.id}">4 Unit Games</a>`
+          : '';
+
+        return `
+          <article class="course-card ${isSelected ? 'is-selected' : ''}" id="course-card-${c.id}">
+            <div class="course-meta-top">
+              <span class="dept-badge ${c.deptClass}">${escapeHtml(c.dept)}</span>
+              <span class="grade-pill">${escapeHtml(c.grades)}</span>
+            </div>
+            <h3 class="course-title">${escapeHtml(c.title)}</h3>
+            <p class="course-schedule-line">${escapeHtml(c.schedule)}</p>
+            <p class="course-summary">${escapeHtml(c.summary)}</p>
+
+            <div class="active-unit-box">
+              <div class="active-unit-kicker">
+                <span>Active Unit (Unit ${activeUnit.u} of 8)</span>
+                <span>${escapeHtml(activeUnit.sessions)}</span>
+              </div>
+              <div class="active-unit-title">${escapeHtml(activeUnit.title)}</div>
+            </div>
+
+            <div class="course-actions">
+              <button type="button" class="btn-primary-course" data-inspect-course="${c.id}" id="inspect-btn-${c.id}" aria-expanded="${isSelected}">
+                <span>${isSelected ? 'Viewing Syllabus & Pace Chart' : 'Syllabus & 8-Unit Pace Chart'}</span>
+              </button>
+              ${gameQuickBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      coursesGrid.querySelectorAll('[data-inspect-course]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-inspect-course');
+          if (selectedCourseId === cid && !inspectorEl.hidden) {
+            selectedCourseId = null;
+            inspectorEl.hidden = true;
+            renderCourses();
+          } else {
+            openCourseInspector(cid, true);
+          }
+        });
+      });
+
+      coursesGrid.querySelectorAll('[data-jump-games]').forEach(link => {
+        link.addEventListener('click', () => {
+          const gcat = link.getAttribute('data-jump-games');
+          setGameCategoryFilter(gcat);
+        });
+      });
+    }
+
+    function openCourseInspector(courseId, shouldScroll) {
+      const course = COURSES.find(c => c.id === courseId);
+      if (!course) return;
+      selectedCourseId = courseId;
+      renderCourses();
+
+      const activeUnit = getActiveUnitForCourse(course);
+      inspectorDeptBadge.className = `dept-badge ${course.deptClass}`;
+      inspectorDeptBadge.textContent = `${course.dept} • ${course.grades} • ${course.schedule}`;
+      inspectorTitle.textContent = course.title;
+      inspectorSubtitle.textContent = course.alignment;
+
+      // Render 8 Units
+      inspectorUnitsList.innerHTML = course.units.map(u => {
+        const isCurrent = u.u === activeUnit.u;
+        const playBtn = u.gameUrl
+          ? `<a href="${u.gameUrl}" target="_blank" rel="noopener noreferrer" class="unit-play-link" id="inspector-play-${course.id}-u${u.u}">Launch Unit ${u.u} &nearr;</a>`
+          : '';
+
+        return `
+          <div class="unit-item ${isCurrent ? 'is-current-unit' : ''}">
+            <div class="unit-item-head">
+              <span class="unit-num">Unit ${u.u} &bull; ${escapeHtml(u.sessions)}</span>
+              ${isCurrent ? '<span class="current-flag">Current Window</span>' : `<span class="unit-dates">${escapeHtml(u.dates)}</span>`}
+            </div>
+            ${isCurrent ? `<div class="unit-dates" style="margin-top:-3px">${escapeHtml(u.dates)}</div>` : ''}
+            <h4 class="unit-item-title">${escapeHtml(u.title)}</h4>
+            <p class="unit-item-align">${escapeHtml(u.align)}</p>
+            <div class="unit-item-project">
+              <span><strong>Deliverable:</strong> ${escapeHtml(u.project)}</span>
+              ${playBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Syllabus, Grading & 60-Min Routine
+      const barSegments = course.grading.map(g =>
+        `<div style="width:${g.pct}%;background:${g.color}" title="${escapeHtml(g.name)}: ${g.pct}%"></div>`
+      ).join('');
+
+      const weightRows = course.grading.map(g => `
+        <div class="weight-row">
+          <span><span class="weight-dot" style="background:${g.color}"></span>${escapeHtml(g.name)}</span>
+          <span class="weight-pct">${g.pct}%</span>
+        </div>
+      `).join('');
+
+      const routineItems = course.routine.map(([time, desc]) => `
+        <li>
+          <span class="routine-time">${escapeHtml(time)}</span>
+          <span>${escapeHtml(desc)}</span>
+        </li>
+      `).join('');
+
+      const materialItems = course.materials.map(m => `
+        <li>
+          <span style="color:var(--gold);font-weight:800" aria-hidden="true">&bull;</span>
+          <span>${escapeHtml(m)}</span>
+        </li>
+      `).join('');
+
+      inspectorSyllabusContent.innerHTML = `
+        <div class="syl-box">
+          <h4>Grading Policy &amp; Evaluation Weights</h4>
+          <div class="weight-bar" aria-hidden="true">${barSegments}</div>
+          <div>${weightRows}</div>
+          <p style="margin:12px 0 0;font-size:12px;color:var(--ink-muted)">
+            Standard SCA Scale: A (90–100%) &bull; B (80–89%) &bull; C (70–79%) &bull; D (60–69%) &bull; F (&lt;60%).
+          </p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="syl-box">
+            <h4>60-Minute Bell-to-Bell Session Architecture</h4>
+            <ul class="routine-list">${routineItems}</ul>
+          </div>
+          <div class="syl-box">
+            <h4>Required Course Materials &amp; Expectations</h4>
+            <ul class="materials-list">${materialItems}</ul>
+          </div>
+        </div>
+      `;
+
+      setInspectorSubtab(activeInspectorTab);
+      inspectorEl.hidden = false;
+
+      if (shouldScroll) {
+        setTimeout(() => {
+          inspectorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 40);
+      }
+    }
+
+    function setInspectorSubtab(tab) {
+      activeInspectorTab = tab;
+      const isPacing = tab === 'pacing';
+      tabBtnPacing.setAttribute('aria-selected', String(isPacing));
+      tabBtnSyllabus.setAttribute('aria-selected', String(!isPacing));
+      panelPacing.hidden = !isPacing;
+      panelSyllabus.hidden = isPacing;
+    }
+
+    tabBtnPacing.addEventListener('click', () => setInspectorSubtab('pacing'));
+    tabBtnSyllabus.addEventListener('click', () => setInspectorSubtab('syllabus'));
+
+    document.getElementById('close-inspector-btn').addEventListener('click', () => {
+      selectedCourseId = null;
+      inspectorEl.hidden = true;
+      renderCourses();
+    });
+
+    document.querySelectorAll('[data-dept]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDeptFilter = btn.getAttribute('data-dept');
+        document.querySelectorAll('[data-dept]').forEach(b => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        renderCourses();
+      });
+    });
+
+    document.getElementById('course-search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value || '';
+      renderCourses();
+    });
+
+    /* ==========================================================================
+       RENDER INTERACTIVE 3D EXAMS & VIRTUAL SCIENCE LABS
+       ========================================================================== */
+    let activeGameCat = 'all';
+    const gamesGrid = document.getElementById('games-grid');
+
+    function setGameCategoryFilter(cat) {
+      activeGameCat = cat;
+      document.querySelectorAll('[data-game-cat]').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-game-cat') === cat));
+      });
+      renderGames();
+    }
+
+    function renderGames() {
+      const list = INTERACTIVE_GAMES.filter(g => activeGameCat === 'all' || g.cat === activeGameCat);
+      gamesGrid.innerHTML = list.map(g => `
+        <article class="game-card" id="game-card-${g.id}">
+          <div class="game-art ${g.artClass}">
+            <span class="game-art-badge">${escapeHtml(g.badge)}</span>
+            <span class="game-art-code">${escapeHtml(g.meta)}</span>
+          </div>
+          <div class="game-body">
+            <h3 class="game-title">${escapeHtml(g.title)}</h3>
+            <p class="game-sub">${escapeHtml(g.sub)}</p>
+            <p class="game-desc">${escapeHtml(g.desc)}</p>
+            <a href="${g.url}" target="_blank" rel="noopener noreferrer" class="game-launch-btn" id="game-launch-${g.id}">
+              <span>Launch Simulation</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('[data-game-cat]').forEach(btn => {
+      btn.addEventListener('click', () => setGameCategoryFilter(btn.getAttribute('data-game-cat')));
+    });
+
+    renderCourses();
+    renderGames();
+
+    /* ==========================================================================
+       BRAIN-BREAK ARCADE ENGINE ("OUTRUN FAILURE")
+       ========================================================================== */
+    const canvas = document.getElementById('runnerCanvas');
+    const ctx = canvas.getContext('2d');
+    const arcadeArena = document.getElementById('arcade-arena');
+    const gameOverlay = document.getElementById('gameOverlay');
+    const overlayTitle = document.getElementById('overlayTitle');
+    const overlayDesc = document.getElementById('overlayDesc');
+    const startBtn = document.getElementById('arcade-start-btn');
+    const scoreDisplay = document.getElementById('gameScore');
+    const highScoreDisplay = document.getElementById('highScore');
+
+    let width = 800;
+    let height = 256;
+    let animationId = null;
+    let score = 0;
+    let highScore = 0;
+    try {
+      highScore = parseInt(localStorage.getItem('sca_runner_highscore'), 10) || 0;
+    } catch (e) {
+      highScore = 0;
+    }
+    highScoreDisplay.textContent = String(highScore);
+
+    let gameActive = false;
+    let frameCount = 0;
+    let gameSpeed = 6.2;
+    let stars = [];
+    let particles = [];
+    let floatingTexts = [];
+    let obstacles = [];
+    let bonuses = [];
+
+    const GROUND_HEIGHT = 36;
+
+    const player = {
+      x: 68,
+      y: 0,
+      width: 36,
+      height: 36,
+      dy: 0,
+      gravity: 0.68,
+      jumpForce: -12.6,
+      grounded: true,
+      jumpsLeft: 2
+    };
+
+    const obstacleTypes = [
+      { text: 'F', color: '#ef4444', bg: 'rgba(239, 68, 68, 0.20)', width: 36 },
+      { text: '0%', color: '#f43f5e', bg: 'rgba(244, 63, 94, 0.20)', width: 50 },
+      { text: 'LATE', color: '#f97316', bg: 'rgba(249, 115, 22, 0.20)', width: 70 }
+    ];
+
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < 36; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * (height - GROUND_HEIGHT - 24),
+          size: Math.random() * 1.8 + 0.6,
+          speed: Math.random() * 0.7 + 0.2,
+          alpha: Math.random() * 0.55 + 0.2
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(300, Math.floor(rect.width));
+      canvas.height = Math.max(200, Math.floor(rect.height));
+      width = canvas.width;
+      height = canvas.height;
+      if (player.y === 0 || player.grounded) {
+        player.y = height - player.height - GROUND_HEIGHT;
+      }
+      initStars();
+      if (!gameActive) drawStaticBackground();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function spawnParticles(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 5.5,
+          vy: (Math.random() - 0.5) * 5.5 - 1,
+          size: Math.random() * 3.5 + 1.5,
+          color,
+          alpha: 1
+        });
+      }
+    }
+
+    function drawShieldRunner(x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Golden Shield Scholar Emblem
+      ctx.fillStyle = '#e5ad43';
+      ctx.strokeStyle = '#fef3c7';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(18, 2);
+      ctx.lineTo(33, 8);
+      ctx.lineTo(33, 19);
+      ctx.quadraticCurveTo(33, 30, 18, 35);
+      ctx.quadraticCurveTo(3, 30, 3, 19);
+      ctx.lineTo(3, 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner Cross Detail
+      ctx.strokeStyle = '#0b1322';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(18, 9);
+      ctx.lineTo(18, 27);
+      ctx.moveTo(11, 15);
+      ctx.lineTo(25, 15);
+      ctx.stroke();
+
+      // Jump pips above shield when airborne
+      for (let j = 0; j < player.jumpsLeft; j++) {
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.arc(14 + j * 8, -6, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function drawStaticBackground() {
+      ctx.fillStyle = '#070d18';
+      ctx.fillRect(0, 0, width, height);
+
+      stars.forEach(s => {
+        ctx.fillStyle = `rgba(248, 250, 252, ${s.alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = '#111b2c';
+      ctx.fillRect(0, height - GROUND_HEIGHT, width, GROUND_HEIGHT);
+      ctx.strokeStyle = '#e5ad43';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, height - GROUND_HEIGHT);
+      ctx.lineTo(width, height - GROUND_HEIGHT);
+      ctx.stroke();
+
+      drawShieldRunner(player.x, height - player.height - GROUND_HEIGHT);
+    }
+
+    function jump() {
+      if (gameActive && player.jumpsLeft > 0) {
+        player.dy = player.jumpForce * (player.jumpsLeft === 1 ? 0.9 : 1);
+        player.grounded = false;
+        player.jumpsLeft--;
+        spawnParticles(player.x + 18, player.y + player.height, '#e5ad43', 7);
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+
+      const arenaFocused = document.activeElement === arcadeArena || document.activeElement === startBtn;
+      if ((e.code === 'Space' || e.code === 'ArrowUp') && (gameActive || arenaFocused)) {
+        e.preventDefault();
+        if (gameActive) {
+          jump();
+        } else {
+          startGame();
+        }
+      }
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (gameActive) jump(); else startGame();
+    }, { passive: false });
+
+    canvas.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      arcadeArena.focus({ preventScroll: true });
+      if (gameActive) jump();
+    });
+
+    startBtn.addEventListener('click', () => {
+      arcadeArena.focus({ preventScroll: true });
+      startGame();
+    });
+
+    function spawnObstacle() {
+      const type = obstacleTypes[Math.floor(Math.random() * obstacleTypes.length)];
+      obstacles.push({
+        x: width + 20,
+        y: height - GROUND_HEIGHT - 34,
+        width: type.width,
+        height: 34,
+        text: type.text,
+        color: type.color,
+        bg: type.bg
+      });
+    }
+
+    function spawnBonus() {
+      bonuses.push({
+        x: width + 20,
+        y: height - GROUND_HEIGHT - 92 - Math.random() * 44,
+        width: 44,
+        height: 28,
+        text: 'A+'
+      });
+    }
+
+    function drawRoundedBox(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function startGame() {
+      obstacles = [];
+      bonuses = [];
+      particles = [];
+      floatingTexts = [];
+      score = 0;
+      gameSpeed = 6.2;
+      frameCount = 0;
+      gameActive = true;
+      resizeCanvas();
+      player.y = height - player.height - GROUND_HEIGHT;
+      player.dy = 0;
+      player.grounded = true;
+      player.jumpsLeft = 2;
+      gameOverlay.hidden = true;
+      scoreDisplay.textContent = '0';
+      if (animationId) cancelAnimationFrame(animationId);
+      gameLoop();
+    }
+
+    function gameOver() {
+      gameActive = false;
+      const finalScore = Math.floor(score);
+      if (finalScore > highScore) {
+        highScore = finalScore;
+        highScoreDisplay.textContent = String(highScore);
+        try { localStorage.setItem('sca_runner_highscore', String(highScore)); } catch (e) {}
+      }
+      gameOverlay.hidden = false;
+      overlayTitle.textContent = `Run Complete — ${finalScore} pts`;
+      overlayDesc.textContent = `Personal Best: ${highScore} pts. Stay disciplined and run it back!`;
+      startBtn.textContent = 'Run Again';
+    }
+
+    function gameLoop() {
+      if (!gameActive) return;
+
+      ctx.fillStyle = '#070d18';
+      ctx.fillRect(0, 0, width, height);
+
+      stars.forEach(s => {
+        s.x -= s.speed;
+        if (s.x < 0) s.x = width;
+        ctx.fillStyle = `rgba(248, 250, 252, ${s.alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Ground track
+      ctx.fillStyle = '#111b2c';
+      ctx.fillRect(0, height - GROUND_HEIGHT, width, GROUND_HEIGHT);
+      ctx.strokeStyle = '#e5ad43';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, height - GROUND_HEIGHT);
+      ctx.lineTo(width, height - GROUND_HEIGHT);
+      ctx.stroke();
+
+      // Player physics
+      player.dy += player.gravity;
+      player.y += player.dy;
+      if (player.y + player.height >= height - GROUND_HEIGHT) {
+        player.y = height - player.height - GROUND_HEIGHT;
+        player.dy = 0;
+        player.grounded = true;
+        player.jumpsLeft = 2;
+      }
+
+      const bounce = (player.grounded && frameCount % 12 < 6) ? -1.5 : 0;
+      drawShieldRunner(player.x, player.y + bounce);
+
+      // Spawns
+      if (frameCount % Math.floor(Math.random() * 48 + 64) === 0) {
+        if (obstacles.length === 0 || (width - obstacles[obstacles.length - 1].x) > 195) {
+          spawnObstacle();
+        }
+      }
+      if (frameCount % 185 === 0 && Math.random() > 0.28) {
+        spawnBonus();
+      }
+
+      // Bonuses
+      for (let i = bonuses.length - 1; i >= 0; i--) {
+        const b = bonuses[i];
+        b.x -= gameSpeed;
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(229, 173, 67, 0.22)';
+        ctx.strokeStyle = '#e5ad43';
+        ctx.lineWidth = 1.6;
+        drawRoundedBox(b.x, b.y, b.width, b.height, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = '800 13.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = '#fde68a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('★ A+', b.x + b.width / 2, b.y + b.height / 2 + 1);
+        ctx.restore();
+
+        if (
+          player.x < b.x + b.width &&
+          player.x + player.width > b.x &&
+          player.y < b.y + b.height &&
+          player.y + player.height > b.y
+        ) {
+          score += 25;
+          scoreDisplay.textContent = String(Math.floor(score));
+          spawnParticles(b.x + b.width / 2, b.y + b.height / 2, '#e5ad43', 12);
+          floatingTexts.push({ x: b.x, y: b.y, text: '+25 A+', alpha: 1 });
+          bonuses.splice(i, 1);
+          continue;
+        }
+        if (b.x + b.width < 0) bonuses.splice(i, 1);
+      }
+
+      // Obstacles
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const obs = obstacles[i];
+        obs.x -= gameSpeed;
+
+        ctx.save();
+        ctx.fillStyle = obs.bg;
+        ctx.strokeStyle = obs.color;
+        ctx.lineWidth = 2;
+        drawRoundedBox(obs.x, obs.y, obs.width, obs.height, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = '800 15px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(obs.text, obs.x + obs.width / 2, obs.y + obs.height / 2 + 1);
+        ctx.restore();
+
+        const pad = 6;
+        if (
+          player.x + pad < obs.x + obs.width &&
+          player.x + player.width - pad > obs.x &&
+          player.y + pad < obs.y + obs.height &&
+          player.y + player.height - pad > obs.y
+        ) {
+          spawnParticles(player.x + 18, player.y + 18, '#ef4444', 16);
+          gameOver();
+          return;
+        }
+        if (obs.x + obs.width < 0) obstacles.splice(i, 1);
+      }
+
+      // Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.035;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Floating "+25 A+" text
+      for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.y -= 1.1;
+        ft.alpha -= 0.028;
+        if (ft.alpha <= 0) {
+          floatingTexts.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = ft.alpha;
+        ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = '#fde68a';
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+
+      score += 0.15;
+      if (frameCount % 6 === 0) {
+        scoreDisplay.textContent = String(Math.floor(score));
+      }
+      if (frameCount % 240 === 0 && gameSpeed < 11.8) {
+        gameSpeed += 0.32;
+      }
+
+      frameCount++;
+      if (gameActive) {
+        animationId = requestAnimationFrame(gameLoop);
+      }
+    }
+
+    setTimeout(resizeCanvas, 80);
+  </script>
+</body>
+</html>
