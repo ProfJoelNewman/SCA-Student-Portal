@@ -1,0 +1,82 @@
+{
+  "id": "/SCA-Student-Portal/",
+  "name": "SHIELD Christian Academy — High School Portal",
+  "short_name": "SCA Portal",
+  "description": "Official SHIELD Christian Academy High School Student Portal (2026–2027) — Daily Classroom Tools, 7 Course Syllabi & 8-Unit Pace Charts, and Interactive 3D & ROV Simulations.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b111c",
+  "theme_color": "#0b111c",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Courses & Pace Charts",
+      "short_name": "Courses",
+      "description": "Open 2026–2027 High School syllabi and 8-unit pace charts",
+      "url": "./#courses",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "3D Exams & Ocean Labs",
+      "short_name": "3D Labs",
+      "description": "Launch Civics 3D Adventure Exams & Marine Bio Expeditions",
+      "url": "./#interactive-labs",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Book Office Hours",
+      "short_name": "Support",
+      "description": "Schedule 1-on-1 tutoring or parent-teacher conferences",
+      "url": "./#office-hours",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Outrun Failure Arcade",
+      "short_name": "Arcade",
+      "description": "Play the study-break runner mini-game",
+      "url": "./#arcade",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

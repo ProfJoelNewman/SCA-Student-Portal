@@ -1,10 +1,20 @@
 # SHIELD Christian Academy — High School Student Portal (2026–2027)
 
-Live Portal URL (GitHub Pages):
+Live Portal & Downloadable Mobile App (GitHub Pages PWA):
 **https://profjoelnewman.github.io/SCA-Student-Portal/**
 
 Google Sites Student Link:
 **https://sites.google.com/view/scahighschool/home**
+
+---
+
+## Install as a Mobile App (iOS, Android, iPad & Chromebook)
+
+The portal is a full **offline-capable Progressive Web App (PWA)** backed by [`manifest.json`](./manifest.json), [`sw.js`](./sw.js), and official SHIELD 3D home-screen icons:
+
+- **Android / Chromebook / Desktop Chrome & Edge**: Open **https://profjoelnewman.github.io/SCA-Student-Portal/** and tap **Download Mobile App** (or **Get App** in the top bar) for a 1-tap native install.
+- **iPhone & iPad (Safari)**: Open **https://profjoelnewman.github.io/SCA-Student-Portal/** in Safari, tap **Share (`↑`)** → **Add to Home Screen** → **Add**.
+- **From Google Sites**: Tapping **Get App** / **Download Mobile App** inside the Google Sites embed automatically opens the standalone mobile installer view (`?install=1`).
 
 ---
 
@@ -22,14 +32,13 @@ Google Sites Student Link:
 
 ## Updating Google Sites (`scahighschool`)
 
-Because Google Sites does not provide an API to edit `.site` files directly, choose either option inside the [Google Sites Editor](https://sites.google.com/d/1Jdvk4Qe0I1lnBresV7zJXaeUa1vTnsiS/edit):
+Inside the [Google Sites Editor](https://sites.google.com/d/1Jdvk4Qe0I1lnBresV7zJXaeUa1vTnsiS/edit):
 
 ### Option A — Embed By URL (Recommended: Auto-Updates Forever)
 1. Open the Google Sites editor for **SCA Highschool Portal**.
 2. Click your existing custom embed block (or click **Insert → Embed → By URL**).
 3. Enter `https://profjoelnewman.github.io/SCA-Student-Portal/`, choose **Whole page**, and click **Publish**.
-4. Any future changes pushed to this repository will automatically update your live Google Site without touching Google Sites again.
 
 ### Option B — Paste Custom Embed Code Directly
 1. Copy the entire contents of `index.html`.
-2. In the Google Sites editor, double-click your **Custom embed** block, paste the HTML into **Embed code**, click **Next → Save**, resize the embed frame if needed, and click **Publish**.
+2. In the Google Sites editor, double-click your **Custom embed** block, paste the HTML into **Embed code**, click **Next → Save**, and click **Publish**.

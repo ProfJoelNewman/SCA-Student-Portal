@@ -2,9 +2,18 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b111c" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SCA Portal" />
   <title>SHIELD Christian Academy — High School Student Portal (2026–2027)</title>
   <meta name="description" content="Official SHIELD Christian Academy High School Student Portal for 2026–2027. Access daily classroom tools, all 7 high school course syllabi and 8-unit pace charts, interactive 3D Civics adventure exams, and Marine Biology virtual expeditions." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -181,8 +190,15 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 13px;
-      min-width: 0;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 620px) {
+      .brand {
+        flex-shrink: 1;
+        min-width: 0;
+      }
     }
 
     .crest-box {
@@ -300,7 +316,14 @@
       color: var(--gold);
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1380px) {
+      .schedule-day-label,
+      .schedule-day-sep {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1120px) {
       .top-nav {
         display: none;
       }
@@ -972,6 +995,11 @@
       gap: 8px;
     }
 
+    .courses-grid .inspector-panel {
+      grid-column: 1 / -1;
+      margin-top: 4px;
+    }
+
     .close-inspector-btn {
       padding: 8px 13px;
       border-radius: 9px;
@@ -980,6 +1008,8 @@
       color: var(--ink-secondary);
       font-size: 13px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
     }
 
@@ -1603,6 +1633,604 @@
       border-radius: 14px;
       color: var(--ink-secondary);
     }
+
+    /* ==========================================================================
+       PWA INSTALL UI, SAFE AREAS & MOBILE-FIRST APP ERGONOMICS
+       ========================================================================== */
+    a, button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    section[id] {
+      scroll-margin-top: 80px;
+    }
+
+    .site-header {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .crest-box {
+      background: var(--bg-well);
+      border: 1px solid var(--gold-border);
+      border-radius: 50%;
+      padding: 2px;
+      overflow: hidden;
+    }
+
+    .crest-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .install-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+
+    .install-header-btn:hover {
+      background: var(--gold);
+      color: var(--gold-ink);
+    }
+
+    .install-header-btn:active,
+    .pwa-install-cta:active,
+    .btn-primary-course:active,
+    .game-launch-btn:active {
+      transform: scale(0.98);
+    }
+
+    html[data-standalone="true"] .install-header-btn,
+    html[data-standalone="true"] .pwa-banner {
+      display: none !important;
+    }
+
+    .pwa-banner {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .pwa-banner[hidden] {
+      display: none !important;
+    }
+
+    .pwa-banner-main {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .pwa-banner-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+    }
+
+    .pwa-banner-title {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .pwa-banner-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .pwa-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pwa-install-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9.5px 16px;
+      min-height: 40px;
+      border-radius: 9px;
+      border: none;
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+
+    .pwa-install-cta:hover {
+      filter: brightness(1.07);
+    }
+
+    .pwa-dismiss-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-well);
+      color: var(--ink-muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pwa-dismiss-btn:hover {
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .inspector-footer-bar {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .inspector-bottom-close {
+      min-height: 42px;
+      padding: 9px 18px;
+    }
+
+    /* Smooth touch horizontal scrollbars hidden cleanly */
+    .tab-strip {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tab-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Mobile Bottom Navigation Dock */
+    .mobile-tab-bar {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      html:not([data-embedded="true"]) body {
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+      }
+
+      html:not([data-embedded="true"]) .mobile-tab-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 2px;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+        background: var(--bg-header);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--border-strong);
+        box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.28);
+      }
+
+      .mobile-tab-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 50px;
+        border-radius: 10px;
+        color: var(--ink-muted);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .mobile-tab-item.is-active {
+        color: var(--gold);
+        background: var(--gold-soft);
+      }
+    }
+
+    /* Install App Modal / Mobile Bottom Sheet */
+    .install-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 9, 18, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .install-modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .install-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .install-sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .install-sheet-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .install-sheet-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      border: 1px solid var(--gold-border);
+      flex-shrink: 0;
+    }
+
+    .install-sheet-title {
+      margin: 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+
+    .install-sheet-lead {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .install-native-cta {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 11px;
+      border: none;
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .install-steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .install-step-card {
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .install-step-card.is-recommended-device {
+      border-color: var(--gold);
+    }
+
+    .install-step-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .install-step-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .install-sheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       PHONE & TABLET RESPONSIVE TUNING (<= 768px & <= 560px)
+       ========================================================================== */
+    @media (max-width: 768px) {
+      /* Prevent iOS Safari auto-zoom on input focus */
+      .search-input {
+        font-size: 16px;
+        min-height: 44px;
+      }
+
+      .filter-pill {
+        min-height: 40px;
+        padding: 8px 14px;
+      }
+
+      .btn-primary-course,
+      .btn-secondary-course,
+      .game-launch-btn,
+      .support-cta-btn {
+        min-height: 44px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      /* Featured Classroom card full-width + 2x2 launcher grid for tools 2-5 */
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .tools-grid .tool-card-featured {
+        grid-column: 1 / -1;
+      }
+
+      .tool-card {
+        padding: 14px;
+        border-radius: 13px;
+      }
+
+      .tool-top {
+        margin-bottom: 10px;
+      }
+
+      .tool-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
+      }
+
+      .tool-name {
+        font-size: 15px;
+      }
+
+      .tool-copy {
+        font-size: 12.5px;
+        margin-bottom: 10px;
+        line-height: 1.42;
+      }
+
+      .meet-code-row {
+        padding: 4px 7px;
+        font-size: 11px;
+        margin-bottom: 8px;
+      }
+
+      .tool-cta {
+        padding-top: 9px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-section {
+        padding: 22px 0 18px;
+      }
+
+      .hero-layout {
+        gap: 16px;
+        padding-bottom: 18px;
+      }
+
+      .hero-title {
+        font-size: clamp(24px, 6.6vw, 32px);
+        margin-bottom: 10px;
+      }
+
+      .hero-lead {
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
+
+      .hero-summary-card {
+        padding: 14px 16px;
+      }
+
+      .summary-row {
+        font-size: 12.5px;
+        padding: 7px 0;
+      }
+
+      .pwa-banner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        gap: 12px;
+      }
+
+      .pwa-banner-actions {
+        width: 100%;
+      }
+
+      .pwa-install-cta {
+        flex: 1;
+        min-height: 44px;
+      }
+
+      .pwa-dismiss-btn {
+        width: 44px;
+        height: 44px;
+      }
+
+      .portal-section {
+        padding: 22px 0;
+      }
+
+      .course-card {
+        padding: 18px;
+      }
+
+      .course-actions {
+        flex-direction: column;
+      }
+
+      .course-actions > * {
+        width: 100%;
+      }
+
+      .inspector-panel {
+        padding: 18px 15px;
+        border-radius: 15px;
+      }
+
+      .inspector-controls {
+        width: 100%;
+      }
+
+      .inspector-controls .btn-secondary-course {
+        flex: 1;
+      }
+
+      .inspector-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .subtab-btn {
+        padding: 9px 10px;
+        font-size: 12.5px;
+        text-align: center;
+      }
+
+      .unit-item {
+        padding: 14px;
+      }
+
+      .unit-item-project {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .unit-play-link {
+        justify-content: center;
+        min-height: 40px;
+      }
+
+      .inspector-bottom-close {
+        width: 100%;
+      }
+
+      .support-banner {
+        padding: 18px;
+        gap: 18px;
+      }
+
+      .support-cta-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .arcade-card {
+        padding: 18px 15px;
+      }
+
+      .score-group {
+        width: 100%;
+      }
+
+      .score-tile {
+        flex: 1;
+      }
+
+      .arena-wrap {
+        height: 208px;
+      }
+
+      .arena-title {
+        font-size: 21px;
+      }
+
+      /* Bottom-sheet presentation on phones */
+      .install-modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .install-sheet {
+        max-width: 100%;
+        border-radius: 22px 22px 0 0;
+        padding: 20px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 540px) {
+      /* Phone OS status bar already shows time; free space for Academy title + Get App */
+      .status-chip {
+        display: none;
+      }
+
+      .install-header-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .install-btn-label {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1611,11 +2239,14 @@
     <div class="container header-inner">
       <a href="#top" class="brand" id="brand-home-link">
         <div class="crest-box" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="M12 7v10"/>
-            <path d="M8.5 10.5h7"/>
-          </svg>
+          <img
+            src="./icons/shield-badge.png"
+            onerror="this.onerror=null;this.src='https://profjoelnewman.github.io/SCA-Student-Portal/icons/shield-badge.png';"
+            alt=""
+            class="crest-img"
+            width="38"
+            height="38"
+          />
         </div>
         <div class="brand-copy">
           <span class="brand-name">SHIELD Christian Academy</span>
@@ -1638,6 +2269,10 @@
           <span class="schedule-day-sep" aria-hidden="true">&bull;</span>
           <span class="clock-text" id="liveClock">--:--</span>
         </div>
+        <button type="button" class="install-header-btn" id="install-app-header-btn" aria-label="Install SCA Portal Mobile App">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="install-btn-label">Get App</span>
+        </button>
         <button type="button" class="theme-btn" id="theme-toggle-btn" title="Switch light or dark appearance" aria-label="Switch light or dark appearance">
           <svg id="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
@@ -1681,6 +2316,31 @@
           </div>
         </aside>
       </div>
+
+      <!-- Downloadable Mobile App Callout Strip -->
+      <div id="pwa-install-banner" class="pwa-banner" role="region" aria-label="Download SCA Mobile App">
+        <div class="pwa-banner-main">
+          <img
+            src="./icons/apple-touch-icon.png"
+            onerror="this.onerror=null;this.src='https://profjoelnewman.github.io/SCA-Student-Portal/icons/apple-touch-icon.png';"
+            alt="SCA Portal App Icon"
+            class="pwa-banner-icon"
+            width="44"
+            height="44"
+          />
+          <div>
+            <strong class="pwa-banner-title">Install the SCA High School Mobile App</strong>
+            <p class="pwa-banner-sub">Save to your iPhone, Android, iPad, or Chromebook home screen for instant 1-tap offline syllabus &amp; class access.</p>
+          </div>
+        </div>
+        <div class="pwa-banner-actions">
+          <button type="button" class="pwa-install-cta" id="install-banner-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download Mobile App</span>
+          </button>
+          <button type="button" class="pwa-dismiss-btn" id="dismiss-install-banner-btn" aria-label="Dismiss app download banner">&times;</button>
+        </div>
+      </div>
     </section>
 
     <!-- Section 1: Daily Quick-Launch Tools -->
@@ -1695,7 +2355,7 @@
 
       <div class="tools-grid">
         <!-- Tool 1: Google Classroom -->
-        <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer" class="tool-card" id="tool-classroom">
+        <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer" class="tool-card tool-card-featured" id="tool-classroom">
           <div class="tool-top">
             <span class="tool-icon icon-emerald" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="12" cy="11" r="2.5"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/></svg>
@@ -1839,6 +2499,12 @@
         <div id="panel-syllabus" role="tabpanel" aria-labelledby="tab-btn-syllabus" hidden>
           <div class="syllabus-grid" id="inspector-syllabus-content"></div>
         </div>
+
+        <div class="inspector-footer-bar">
+          <button type="button" class="close-inspector-btn inspector-bottom-close" id="close-inspector-bottom-btn">
+            &uarr; Close Syllabus &amp; Return to Courses
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1909,7 +2575,7 @@
             <p class="section-eyebrow">Study Break Mini-Game &bull; Double-Jump Enabled</p>
             <h2 id="heading-arcade" class="section-title">Outrun Failure</h2>
             <p class="section-desc">
-              Click or tap the arena (or press <span class="kbd-key">SPACE</span> / <span class="kbd-key">&uarr;</span> while playing) to jump and double-jump over <strong>0%</strong>, <strong>F</strong>, and <strong>LATE</strong> obstacles while collecting <strong>A+</strong> boosts.
+              Tap the arena (or press <span class="kbd-key">SPACE</span> / <span class="kbd-key">&uarr;</span> while playing) to jump and double-jump over <strong>0%</strong>, <strong>F</strong>, and <strong>LATE</strong> obstacles while collecting <strong>A+</strong> boosts.
             </p>
           </div>
 
@@ -1947,6 +2613,87 @@
       </div>
     </div>
   </footer>
+
+  <!-- Fixed Mobile Bottom Navigation Bar (Native App Ergonomics) -->
+  <nav class="mobile-tab-bar" aria-label="Mobile quick navigation">
+    <a href="#daily-tools" class="mobile-tab-item is-active" id="mtab-tools">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Tools</span>
+    </a>
+    <a href="#courses" class="mobile-tab-item" id="mtab-courses">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>Courses</span>
+    </a>
+    <a href="#interactive-labs" class="mobile-tab-item" id="mtab-labs">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span>3D Labs</span>
+    </a>
+    <a href="#office-hours" class="mobile-tab-item" id="mtab-support">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Support</span>
+    </a>
+    <a href="#arcade" class="mobile-tab-item" id="mtab-arcade">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+      <span>Arcade</span>
+    </a>
+  </nav>
+
+  <!-- Install Mobile App Bottom Sheet Modal -->
+  <div id="install-modal" class="install-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title" hidden>
+    <div class="install-sheet">
+      <div class="install-sheet-head">
+        <div class="install-sheet-brand">
+          <img
+            src="./icons/apple-touch-icon.png"
+            onerror="this.onerror=null;this.src='https://profjoelnewman.github.io/SCA-Student-Portal/icons/apple-touch-icon.png';"
+            alt="SCA Portal App Icon"
+            width="52"
+            height="52"
+            class="install-sheet-icon"
+          />
+          <div>
+            <span class="section-eyebrow" style="display:block;margin-bottom:2px">Official Student App</span>
+            <h2 id="install-modal-title" class="install-sheet-title">Install SCA High School Portal</h2>
+          </div>
+        </div>
+        <button type="button" class="close-inspector-btn" id="close-install-modal-btn" aria-label="Close install instructions">Close &times;</button>
+      </div>
+
+      <p class="install-sheet-lead">
+        Install this portal directly onto your phone, tablet, or Chromebook for full-screen launch, home-screen shortcuts, and offline access to all 7 syllabi and 8-unit pace charts.
+      </p>
+
+      <div id="native-install-wrap" hidden style="margin-bottom:14px">
+        <button type="button" id="trigger-native-install-btn" class="install-native-cta">
+          Tap Here for 1-Click App Install
+        </button>
+      </div>
+
+      <div class="install-steps-stack">
+        <div class="install-step-card" id="install-step-ios">
+          <div class="install-step-title">iPhone &amp; iPad (Safari)</div>
+          <ol class="install-step-list">
+            <li>Open <strong>profjoelnewman.github.io/SCA-Student-Portal</strong> in <strong>Safari</strong>.</li>
+            <li>Tap the <strong>Share</strong> button (square with upward arrow <strong>&uarr;</strong>) in the Safari bar.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong> &rarr; <strong>Add</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="install-step-card" id="install-step-android">
+          <div class="install-step-title">Android &amp; Chromebook (Chrome)</div>
+          <ol class="install-step-list">
+            <li>Tap the <strong>3-dots menu (&vellip;)</strong> in the top-right corner of Chrome.</li>
+            <li>Tap <strong>Install app</strong> (or <strong>Add to Home screen</strong>) &rarr; <strong>Install</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="install-sheet-actions">
+        <button type="button" class="btn-secondary-course" id="copy-app-url-btn" style="flex:1">Copy Mobile App Link</button>
+        <button type="button" class="btn-primary-course" id="share-app-url-btn" hidden style="flex:1">Share to Phone</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     /* ==========================================================================
@@ -2387,6 +3134,10 @@
 
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', theme === 'light' ? '#f6f3ec' : '#0b111c');
+      }
       if (theme === 'light') {
         sunIcon.style.display = 'none';
         moonIcon.style.display = 'block';
@@ -2454,6 +3205,9 @@
     }
 
     function renderCourses() {
+      if (inspectorEl && inspectorEl.parentElement === coursesGrid) {
+        coursesGrid.insertAdjacentElement('afterend', inspectorEl);
+      }
       const q = searchQuery.trim().toLowerCase();
       const filtered = COURSES.filter(c => {
         const matchesDept = activeDeptFilter === 'all' || c.dept === activeDeptFilter;
@@ -2617,14 +3371,36 @@
       `;
 
       setInspectorSubtab(activeInspectorTab);
+      positionInspectorElement();
       inspectorEl.hidden = false;
 
       if (shouldScroll) {
         setTimeout(() => {
-          inspectorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          inspectorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 40);
       }
     }
+
+    function positionInspectorElement() {
+      if (!selectedCourseId) {
+        if (inspectorEl.parentElement === coursesGrid) {
+          coursesGrid.insertAdjacentElement('afterend', inspectorEl);
+        }
+        return;
+      }
+      if (window.innerWidth <= 660) {
+        const cardEl = document.getElementById(`course-card-${selectedCourseId}`);
+        if (cardEl && cardEl.nextElementSibling !== inspectorEl) {
+          cardEl.insertAdjacentElement('afterend', inspectorEl);
+        }
+      } else if (inspectorEl.parentElement === coursesGrid) {
+        coursesGrid.insertAdjacentElement('afterend', inspectorEl);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (!inspectorEl.hidden) positionInspectorElement();
+    });
 
     function setInspectorSubtab(tab) {
       activeInspectorTab = tab;
@@ -2638,11 +3414,20 @@
     tabBtnPacing.addEventListener('click', () => setInspectorSubtab('pacing'));
     tabBtnSyllabus.addEventListener('click', () => setInspectorSubtab('syllabus'));
 
-    document.getElementById('close-inspector-btn').addEventListener('click', () => {
+    function closeCourseInspector() {
+      const lastCardId = selectedCourseId ? `course-card-${selectedCourseId}` : null;
       selectedCourseId = null;
       inspectorEl.hidden = true;
       renderCourses();
-    });
+      if (lastCardId && window.innerWidth < 860) {
+        const cardEl = document.getElementById(lastCardId);
+        if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    document.getElementById('close-inspector-btn').addEventListener('click', closeCourseInspector);
+    const closeBottomBtn = document.getElementById('close-inspector-bottom-btn');
+    if (closeBottomBtn) closeBottomBtn.addEventListener('click', closeCourseInspector);
 
     document.querySelectorAll('[data-dept]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2770,10 +3555,13 @@
 
     function resizeCanvas() {
       const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = Math.max(300, Math.floor(rect.width));
-      canvas.height = Math.max(200, Math.floor(rect.height));
-      width = canvas.width;
-      height = canvas.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      width = Math.max(270, Math.floor(rect.width));
+      height = Math.max(185, Math.floor(rect.height));
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      player.x = width < 480 ? 34 : 68;
       if (player.y === 0 || player.grounded) {
         player.y = height - player.height - GROUND_HEIGHT;
       }
@@ -2916,7 +3704,7 @@
     function spawnBonus() {
       bonuses.push({
         x: width + 20,
-        y: height - GROUND_HEIGHT - 92 - Math.random() * 44,
+        y: height - GROUND_HEIGHT - 86 - Math.random() * 40,
         width: 44,
         height: 28,
         text: 'A+'
@@ -2943,10 +3731,10 @@
       particles = [];
       floatingTexts = [];
       score = 0;
-      gameSpeed = 6.2;
+      resizeCanvas();
+      gameSpeed = width < 520 ? 5.2 : 6.2;
       frameCount = 0;
       gameActive = true;
-      resizeCanvas();
       player.y = height - player.height - GROUND_HEIGHT;
       player.dy = 0;
       player.grounded = true;
@@ -3010,8 +3798,9 @@
       drawShieldRunner(player.x, player.y + bounce);
 
       // Spawns
+      const minGap = width < 520 ? 155 : 195;
       if (frameCount % Math.floor(Math.random() * 48 + 64) === 0) {
-        if (obstacles.length === 0 || (width - obstacles[obstacles.length - 1].x) > 195) {
+        if (obstacles.length === 0 || (width - obstacles[obstacles.length - 1].x) > minGap) {
           spawnObstacle();
         }
       }
@@ -3140,6 +3929,186 @@
     }
 
     setTimeout(resizeCanvas, 80);
+
+    /* ==========================================================================
+       PWA MOBILE APP INSTALLER, SERVICE WORKER & MOBILE NAVIGATION
+       ========================================================================== */
+    const APP_PUBLIC_URL = 'https://profjoelnewman.github.io/SCA-Student-Portal/';
+    const isEmbeddedFrame = (() => {
+      try { return window.self !== window.top; } catch (e) { return true; }
+    })();
+    if (isEmbeddedFrame) {
+      document.documentElement.setAttribute('data-embedded', 'true');
+    }
+
+    function checkStandaloneMode() {
+      const standalone =
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.navigator.standalone === true;
+      if (standalone) {
+        document.documentElement.setAttribute('data-standalone', 'true');
+      }
+      return standalone;
+    }
+    checkStandaloneMode();
+
+    if ('serviceWorker' in navigator && !isEmbeddedFrame && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    let deferredInstallPrompt = null;
+    const installHeaderBtn = document.getElementById('install-app-header-btn');
+    const installBanner = document.getElementById('pwa-install-banner');
+    const installBannerBtn = document.getElementById('install-banner-btn');
+    const dismissBannerBtn = document.getElementById('dismiss-install-banner-btn');
+    const installModal = document.getElementById('install-modal');
+    const closeInstallModalBtn = document.getElementById('close-install-modal-btn');
+    const nativeInstallTriggerWrap = document.getElementById('native-install-wrap');
+    const triggerNativeInstallBtn = document.getElementById('trigger-native-install-btn');
+    const copyAppUrlBtn = document.getElementById('copy-app-url-btn');
+    const shareAppUrlBtn = document.getElementById('share-app-url-btn');
+    const iosStepCard = document.getElementById('install-step-ios');
+    const androidStepCard = document.getElementById('install-step-android');
+
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS && iosStepCard) {
+      iosStepCard.classList.add('is-recommended-device');
+    } else if (/Android/i.test(ua) && androidStepCard) {
+      androidStepCard.classList.add('is-recommended-device');
+    }
+
+    try {
+      if (localStorage.getItem('sca_install_banner_dismissed') === '1' && installBanner) {
+        installBanner.hidden = true;
+      }
+    } catch (e) {}
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (nativeInstallTriggerWrap) nativeInstallTriggerWrap.hidden = false;
+      if (installBanner && !checkStandaloneMode()) installBanner.hidden = false;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      document.documentElement.setAttribute('data-standalone', 'true');
+      if (installModal) installModal.hidden = true;
+    });
+
+    async function handleInstallRequest() {
+      if (isEmbeddedFrame) {
+        window.open(`${APP_PUBLIC_URL}?install=1`, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try {
+          await deferredInstallPrompt.userChoice;
+        } catch (err) {}
+        deferredInstallPrompt = null;
+        if (nativeInstallTriggerWrap) nativeInstallTriggerWrap.hidden = true;
+        return;
+      }
+      openInstallModal();
+    }
+
+    function openInstallModal() {
+      if (!installModal) return;
+      if (nativeInstallTriggerWrap) {
+        nativeInstallTriggerWrap.hidden = !deferredInstallPrompt;
+      }
+      installModal.hidden = false;
+    }
+
+    function closeInstallModal() {
+      if (installModal) installModal.hidden = true;
+    }
+
+    if (installHeaderBtn) installHeaderBtn.addEventListener('click', handleInstallRequest);
+    if (installBannerBtn) installBannerBtn.addEventListener('click', handleInstallRequest);
+    if (triggerNativeInstallBtn) triggerNativeInstallBtn.addEventListener('click', handleInstallRequest);
+    if (closeInstallModalBtn) closeInstallModalBtn.addEventListener('click', closeInstallModal);
+
+    if (dismissBannerBtn && installBanner) {
+      dismissBannerBtn.addEventListener('click', () => {
+        installBanner.hidden = true;
+        try { localStorage.setItem('sca_install_banner_dismissed', '1'); } catch (e) {}
+      });
+    }
+
+    if (installModal) {
+      installModal.addEventListener('click', (e) => {
+        if (e.target === installModal) closeInstallModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !installModal.hidden) closeInstallModal();
+      });
+    }
+
+    if (copyAppUrlBtn) {
+      copyAppUrlBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(APP_PUBLIC_URL).then(() => {
+            copyAppUrlBtn.textContent = 'App Link Copied!';
+            setTimeout(() => { copyAppUrlBtn.textContent = 'Copy Mobile App Link'; }, 2000);
+          }).catch(() => {});
+        }
+      });
+    }
+
+    if (shareAppUrlBtn) {
+      if (navigator.share) {
+        shareAppUrlBtn.hidden = false;
+        shareAppUrlBtn.addEventListener('click', () => {
+          navigator.share({
+            title: 'SCA High School Student Portal',
+            text: 'Install the SHIELD Christian Academy High School Student Portal app:',
+            url: APP_PUBLIC_URL
+          }).catch(() => {});
+        });
+      }
+    }
+
+    // Auto-open install guide if launched via ?install=1 from Google Sites
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('install') === '1' && !checkStandaloneMode()) {
+        setTimeout(() => {
+          openInstallModal();
+        }, 250);
+      }
+    } catch (e) {}
+
+    // Active section observer for Mobile Bottom Navigation Bar
+    const mobileTabs = Array.from(document.querySelectorAll('.mobile-tab-item'));
+    const trackedSectionIds = ['daily-tools', 'courses', 'interactive-labs', 'office-hours', 'arcade'];
+    if ('IntersectionObserver' in window && mobileTabs.length > 0) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            mobileTabs.forEach((tab) => {
+              const isMatch = tab.getAttribute('href') === `#${id}`;
+              tab.classList.toggle('is-active', isMatch);
+              if (isMatch) {
+                tab.setAttribute('aria-current', 'location');
+              } else {
+                tab.removeAttribute('aria-current');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-25% 0px -55% 0px', threshold: 0.02 });
+
+      trackedSectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) sectionObserver.observe(el);
+      });
+    }
   </script>
 </body>
 </html>
